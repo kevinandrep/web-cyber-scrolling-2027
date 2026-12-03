@@ -1,0 +1,94 @@
+# Dependencies and local package caches
+node_modules/
+.pnpm-store/
+
+# Next.js and generated build output
+.next/
+/out/
+/dist/
+/build/
+/next-env.d.ts
+*.tsbuildinfo
+.turbo/
+.cache/
+
+# Private environment configuration (only the blank template may be committed)
+.env*
+!.env.example
+
+# Credentials, authentication files and private keys
+.aws/
+.ssh/
+.gnupg/
+.secrets/
+/secrets/
+/private/
+.npmrc
+.pnpmrc
+.pypirc
+.netrc
+_netrc
+.git-credentials
+credentials.json
+credentials.ini
+service-account*.json
+*-service-account.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Logs, runtime state and local databases/backups
+*.log
+*.log.*
+npm-debug.log*
+pnpm-debug.log*
+*.pid
+*.pid.lock
+*.stackdump
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-journal
+*.dump
+/backups/
+
+# Local QA artifacts and test reports
+.qa/
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+
+# Local deployment state; keep shared configuration in version control
+.vercel/
+.netlify/
+.wrangler/
+
+# Machine-specific editor/agent settings; keep AGENTS.md and equipo/ public
+.vscode/
+.idea/
+.codex/
+.agents/
+
+# OS files, temporary files and editor backups
+.DS_Store
+Thumbs.db
+Desktop.ini
+/tmp/
+/temp/
+*.tmp
+*.bak
+*.orig
+*~

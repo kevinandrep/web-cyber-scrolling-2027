@@ -1,0 +1,254 @@
+.body {
+  --paper: #faf9f5;
+  --ink: #202d32;
+  --steel: #345c70;
+  --line: #bbc5c4;
+  margin: 0;
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    1rem/1.55 "Segoe UI",
+    sans-serif;
+}
+:global(html[data-tema="oscuro"]) .body {
+  --paper: #192024;
+  --ink: #f4f4ec;
+  --steel: #b0d2de;
+  --line: #49585e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-tema])) .body {
+    --paper: #192024;
+    --ink: #f4f4ec;
+    --steel: #b0d2de;
+    --line: #49585e;
+    color-scheme: dark;
+  }
+  :global(html:not([data-tema])) .light {
+    display: none;
+  }
+  :global(html:not([data-tema])) .dark {
+    display: inline;
+  }
+}
+.body *,
+.body *::before,
+.body *::after {
+  box-sizing: border-box;
+}
+.body a {
+  color: var(--steel);
+  text-underline-offset: 0.25em;
+}
+.body :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.body button,
+.body select,
+.body textarea,
+.body input {
+  font: inherit;
+}
+.body button,
+.body summary {
+  cursor: pointer;
+}
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.1rem 5vw;
+}
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--paper);
+  transition: padding 280ms ease, background 280ms ease, box-shadow 280ms ease;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.header a {
+  text-decoration: none;
+  color: var(--ink);
+}
+.header a:hover {
+  text-decoration: underline;
+}
+.header nav,
+.header > div,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.brand {
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+.brand::before {
+  content: "";
+  width: 0.45rem;
+  height: 1.8rem;
+  transform: skew(-14deg);
+  background: #ff9c51;
+}
+.brand span {
+  font-size: 0.72rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.header button {
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: 0.5rem 0.9rem;
+}
+.dark,
+.menuButton {
+  display: none;
+}
+:global(html[data-tema="oscuro"]) .light {
+  display: none;
+}
+:global(html[data-tema="oscuro"]) .dark {
+  display: inline;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  z-index: 6;
+  transform: translateY(-150%);
+  clip-path: inset(100%);
+  background: var(--paper);
+  padding: 0.6rem;
+}
+.skip:focus {
+  transform: none;
+  clip-path: none;
+}
+.section,
+.contact {
+  padding: clamp(3rem, 7vw, 7rem) 6vw;
+  border-bottom: 1px solid var(--line);
+}
+.section h2,
+.contact h2 {
+  font:
+    500 clamp(2.7rem, 5.6vw, 5.6rem)/0.97 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 1.5rem;
+}
+.section h3 {
+  margin: 1.5rem 0 0.7rem;
+  font-size: 1.55rem;
+}
+.section p,
+.contact p {
+  max-width: 55ch;
+}
+.section summary {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.campuses,
+.contact,
+.contact form {
+  display: grid;
+  gap: 1.5rem;
+}
+.campuses {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.contact {
+  grid-template-columns: 0.92fr 1fr;
+  gap: 5vw;
+}
+.contact form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.contact label {
+  display: grid;
+  gap: 0.4rem;
+}
+.contact :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.7rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+}
+.wide {
+  grid-column: 1/-1;
+}
+.cta {
+  border: 0;
+  padding: 0.75rem;
+  color: #182025;
+  background: #ffa564;
+  border-radius: 2rem;
+  font-weight: 650;
+}
+.footer {
+  flex-wrap: wrap;
+}
+.footer b {
+  margin-right: auto;
+}
+@media (max-width: 1150px) {
+  .menuButton {
+    display: block;
+  }
+  .header nav {
+    display: none;
+  }
+  .header nav[data-open="true"] {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 1rem 5vw;
+    background: var(--paper);
+  }
+}
+@media (max-width: 700px) {
+  .brand span {
+    display: none;
+  }
+  .header > div {
+    gap: 0.35rem;
+  }
+  .campuses,
+  .contact,
+  .contact form {
+    grid-template-columns: 1fr;
+  }
+  .footer {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+.header[data-scrolled="true"] {
+  padding-block: 1.4rem;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px #07172224;
+}
+.body :global([id]) {
+  scroll-margin-top: 8rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+}

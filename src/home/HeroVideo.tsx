@@ -1,0 +1,76 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { heroMedia } from "./hero-media";
+import s from "./recorrido.module.css";
+
+export default function HeroVideo() {
+  const video = useRef<HTMLVideoElement>(null);
+  const manualPause = useRef<boolean | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const element = video.current;
+    const hero = element?.closest("[data-hero]");
+    if (!element || !hero) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    element.muted = true;
+    function synchronize() {
+      if (!element) return;
+      const allowed = manualPause.current === false || (manualPause.current === null && !motion.matches);
+      if (visible && !document.hidden && allowed) {
+        void element.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
+      } else {
+        element.pause();
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      synchronize();
+    }, { threshold: 0.05 });
+    observer.observe(hero);
+    motion.addEventListener("change", synchronize);
+    document.addEventListener("visibilitychange", synchronize);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", synchronize);
+      document.removeEventListener("visibilitychange", synchronize);
+      element.pause();
+    };
+  }, []);
+
+  function toggle() {
+    const element = video.current;
+    if (!element) return;
+    manualPause.current = !element.paused;
+    if (manualPause.current) element.pause();
+    else void element.play().catch(() => {});
+  }
+
+  return (
+    <>
+      <div className={s.videoFrame} data-cover aria-hidden="true">
+        <Image src={heroMedia.poster} alt="" fill preload sizes="100vw" className={s.cover} />
+        <video
+          ref={video}
+          className={s.heroVideo}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={heroMedia.poster}
+          tabIndex={-1}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        >
+          <source src={heroMedia.video} type="video/webm" />
+        </video>
+      </div>
+      <button type="button" className={s.videoControl} onClick={toggle}>
+        {playing ? "Pausar fondo" : "Reproducir fondo"}
+      </button>
+    </>
+  );
+}

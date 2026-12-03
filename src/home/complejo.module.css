@@ -1,0 +1,144 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 45rem;
+  overflow: hidden;
+  background: #082b38;
+  color: #fff;
+}
+.definitions { position: absolute; width: 0; height: 0; }
+.backgrounds, .shade, .photo { position: absolute; inset: 0; }
+.backgrounds { z-index: -3; overflow: hidden; }
+.photo { opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0.8s; }
+.photo[data-selected="true"] { opacity: 1; visibility: visible; }
+.photo img { object-fit: cover; }
+.shade {
+  z-index: -2;
+  background: linear-gradient(90deg, #061e2be6 0%, #061e2bba 35%, #061e2b30 75%), linear-gradient(0deg, #061e2be6, transparent 60%);
+}
+.marker {
+  position: absolute;
+  top: 8rem;
+  left: 0;
+  right: 0;
+}
+.copies {
+  position: absolute;
+  left: 6vw;
+  right: 6vw;
+  bottom: 17%;
+  display: grid;
+}
+.copy {
+  grid-area: 1 / 1;
+  max-width: 42rem;
+  opacity: 0;
+  visibility: hidden;
+  text-shadow: 0 2px 20px #0006;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+.copy[data-selected="true"] { opacity: 1; visibility: visible; }
+.detail {
+  font-size: 0.875rem;
+  color: #b8eff5;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 1.2rem;
+}
+.copy h3 {
+  font: 500 clamp(2.7rem, 5.8vw, 6rem)/1.02 Georgia, serif;
+  letter-spacing: -0.055em;
+  margin: 0 0 1.3rem;
+}
+.description { max-width: 43ch; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.65; margin: 0 0 1.8rem; }
+.section .action {
+  display: inline-block;
+  border: 1px solid #c3eff578;
+  border-radius: 2rem;
+  background: #072b3ace;
+  padding: 0.8rem 1.3rem;
+  color: #e1fbff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.action:hover { background: #174c60; }
+.water {
+  position: absolute;
+  z-index: -1;
+  width: max(80vw, 65rem);
+  height: max(80vw, 65rem);
+  left: 27%;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  stroke: #b0f7ff;
+  opacity: 0.75;
+  filter: drop-shadow(0 0 7px #38dcff);
+}
+.water circle { opacity: 0.35; transform-box: fill-box; transform-origin: center; }
+.animated .photo, .animated .copy { transition: none; }
+.controls {
+  position: absolute;
+  bottom: 5%;
+  left: 6vw;
+  right: 6vw;
+  display: flex;
+  gap: 0.6rem;
+}
+.controls button {
+  border: 1px solid #ffffff70;
+  background: #082b38c9;
+  color: #fff;
+  padding: 0.75rem 1.2rem;
+  border-radius: 2rem;
+}
+.controls button[aria-pressed="true"] { background: #bcf0f3; color: #103644; border-color: #bcf0f3; }
+@media (max-width: 799px) {
+  .section { min-height: 48rem; }
+  .copies { bottom: 19%; }
+  .copy { max-width: 34rem; }
+  .water { left: 0; opacity: 0.6; }
+  .shade { background: linear-gradient(0deg, #061e2bf2 0%, #061e2bd9 40%, #061e2b45 100%); }
+}
+@media (max-height: 750px) and (min-width: 800px) {
+  .section { min-height: 0; }
+  .copy { max-width: 36rem; }
+  .copy h3 { font-size: 3.2rem; }
+  .copies { bottom: 16%; }
+  .description { margin-bottom: 1rem; }
+  .detail { margin-bottom: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo, .copy { transition: none; }
+}
+
+.particles {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.animated .particles { display: block; }
+.bubbles, .water { transition: opacity 0.25s ease; }
+.leaves { opacity: 0; transition: opacity 0.25s ease; }
+.bubble, .leaf { position: absolute; }
+.bubble {
+  border-radius: 50%;
+  border: 1.5px solid #d0faffd9;
+  background: radial-gradient(circle at 30% 25%, #ffffffc9 0 5%, #c3f6ff33 12%, #1c94bb0a 58%, #baf3ff70 95%);
+  box-shadow: inset -3px -4px 8px #39c5ef40, 0 0 12px #72e5ff70;
+}
+.leaf { filter: drop-shadow(2px 5px 4px #082b2b55); }
+.animated[data-transition-direction="courts"] .water,
+.animated[data-transition-direction="courts"] .bubbles { opacity: 0; }
+.animated[data-transition-direction="courts"] .leaves { opacity: 1; }
+.animated[data-transition-direction="pool"][data-transitioning="true"] .photo {
+  filter: var(--complex-water-filter);
+}
+@media (prefers-reduced-motion: reduce) {
+  .water { transition: none; }
+}

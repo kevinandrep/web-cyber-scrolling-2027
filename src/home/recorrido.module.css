@@ -1,0 +1,441 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero {
+  height: min(84svh, 66rem);
+  min-height: 28rem;
+  color: white;
+  background: #233a44;
+}
+.cover {
+  object-fit: cover;
+  object-position: center 40%;
+}
+.videoFrame {
+  position: absolute;
+  inset: -12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(3.5px);
+  transform: scale(1.035);
+}
+.videoControl {
+  position: absolute;
+  z-index: 2;
+  top: 8.5rem;
+  right: 6vw;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #ffffff66;
+  border-radius: 2rem;
+  background: #102c3780;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.875rem;
+}
+.videoControl:hover { background: #102c37cc; }
+.curtain,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+.curtain {
+  clip-path: inset(100% 0 0 0);
+  background: #0b1e2b38;
+}
+.shade {
+  background:
+    linear-gradient(85deg, #07171bd9, #0e1b2540 75%),
+    linear-gradient(0deg, #0d171e85, transparent 60%);
+}
+.title,
+.finale {
+  position: absolute;
+  left: 6vw;
+  bottom: 23%;
+}
+.title p {
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+}
+.title h1,
+.finale {
+  margin: 0;
+  font:
+    500 clamp(4rem, 10.5vw, 10rem)/0.88 Georgia,
+    serif;
+  letter-spacing: -0.07em;
+}
+.title em,
+.finale em {
+  color: #ffbf8f;
+}
+.finale {
+  opacity: 0;
+  pointer-events: none;
+}
+.heroAction {
+  position: absolute;
+  bottom: 8%;
+  left: 6vw;
+  border-radius: 2rem;
+  background: #ffa564;
+  padding: 0.85rem 1.55rem;
+  font-weight: 700;
+  color: #222b30 !important;
+  text-decoration: none;
+}
+.enhanced {
+  overflow: hidden;
+}
+.word,
+.letter {
+  display: inline-block;
+}
+.word {
+  white-space: nowrap;
+}
+.rule {
+  display: block;
+  height: 2px;
+  background: var(--steel);
+}
+.services {
+  background: var(--paper);
+  color: var(--ink);
+}
+.serviceStage {
+  padding: 3rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 65%, #678a9824, transparent 65%);
+}
+.serviceStage [data-section-marker-anchor] {
+  margin-bottom: 7rem;
+}
+.serviceIntro {
+  margin: 0 6vw 3rem;
+}
+.serviceIntro p {
+  margin: 0 0 0.7rem;
+  font: 500 clamp(2.2rem, 4vw, 4.3rem)/1 Georgia, serif;
+  letter-spacing: -0.05em;
+}
+.serviceIntro > span {
+  display: block;
+  max-width: 38ch;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+.wheel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem;
+  margin: 0 6vw;
+  padding-right: 3rem;
+}
+.serviceCard {
+  position: relative;
+  min-width: 0;
+}
+.serviceFace {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: clamp(1.6rem, 3.5vw, 3.4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.8rem 1.8rem 4rem 1.8rem;
+  background: #102c37;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
+  text-shadow: 0 2px 12px #0009;
+  box-shadow: 0 24px 55px #061c2420;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.servicePhoto {
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+.serviceFace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #071d28fa 0%, #071d28ed 30%, #071d28cc 55%, #071d2870 80%, #071d2820 100%);
+}
+.serviceFace::before {
+  content: "";
+  width: 3rem;
+  height: 0.3rem;
+  background: var(--service-accent);
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+}
+.serviceLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--service-accent);
+}
+.serviceFace h3 {
+  font: 500 clamp(1.9rem, 3.1vw, 3.3rem)/1.08 Georgia, serif;
+  letter-spacing: -0.045em;
+  margin: 0.9rem 0 1rem;
+}
+.serviceFace p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.serviceSignature {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ffffff40;
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+.serviceIcon {
+  position: absolute;
+  z-index: 0;
+  right: -3.5rem;
+  top: 20%;
+  width: clamp(7rem, 11vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 32% 45% 38% 48%;
+  background: var(--service-accent);
+  color: #163746;
+  display: grid;
+  place-items: center;
+  box-shadow: 10px 16px 30px #061c2420;
+  transform: rotate(10deg);
+}
+.serviceIcon svg {
+  width: 58%;
+  margin-left: 1.5rem;
+}
+.circular {
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 14rem;
+}
+.circular [data-section-marker-anchor] {
+  position: absolute;
+  top: 8rem;
+  left: 0;
+  right: 0;
+  margin-bottom: 0;
+}
+.circular .serviceIntro {
+  margin-bottom: 2.5rem;
+}
+.serviceIconRail {
+  display: none;
+}
+.circular .viewport {
+  position: relative;
+  width: min(85vw, 70rem);
+  margin: 0 auto;
+  isolation: isolate;
+  perspective: 1600px;
+}
+.circular .serviceIconRail {
+  display: block;
+  position: absolute;
+  left: calc(50% + min(22vw, 19.5rem) - 0.5rem);
+  top: 18%;
+  width: clamp(7rem, 11vw, 10rem);
+  height: 13rem;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.circular .serviceIconRail .serviceIcon {
+  top: 1rem;
+  left: 0;
+  right: auto;
+}
+.circular .serviceIconRail svg {
+  margin-left: 0;
+}
+.circular .serviceCard > .serviceIcon {
+  display: none;
+}
+.circular .wheel {
+  width: min(44vw, 39rem);
+  height: clamp(20rem, 42svh, 28rem);
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+.circular .serviceCard {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.circular a:focus {
+  top: 1rem;
+}
+@media (max-height: 750px) and (min-width: 800px) {
+  .circular { padding-top: 13rem; padding-bottom: 1rem; }
+  .circular .serviceIntro { margin-bottom: 1.5rem; }
+  .circular .serviceIntro p { font-size: 2.2rem; }
+  .circular .serviceIntro > span { display: none; }
+  .circular .wheel { height: 19rem; }
+  .serviceFace { padding: 1.25rem 2rem; }
+  .serviceFace::before { display: none; }
+  .serviceFace h3 { font-size: 1.9rem; margin: 0.65rem 0 0.6rem; }
+  .serviceSignature { display: none; }
+}
+
+.campusSection {
+  background: var(--paper);
+}
+.campusStage {
+  position: relative;
+  background: #102c37;
+}
+.campusTrack {
+  display: grid;
+}
+.campusPage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 46rem;
+  overflow: hidden;
+  background: #0b1923;
+  color: #fff;
+}
+.campusPhoto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.campusPhoto img {
+  object-fit: cover;
+  object-position: center;
+}
+.campusPage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #081722f2 0%,
+    #081722e0 10%,
+    #081722bd 22%,
+    #0817228c 34%,
+    #08172252 46%,
+    #08172224 58%,
+    #0817220a 70%,
+    #08172200 80%
+  );
+}
+.campusCopy {
+  width: min(48%, 48rem);
+  padding: clamp(2rem, 5vw, 6rem);
+  text-shadow: 0 2px 4px #000b, 0 6px 24px #0009;
+}
+.campusCopy h3 {
+  font: 500 clamp(2.5rem, 4.5vw, 5.3rem)/1.05 Georgia, serif;
+  letter-spacing: -0.055em;
+  margin: 1rem 0 1.5rem;
+}
+.campusLevel {
+  color: #ffceaa;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.campusDescription {
+  max-width: 43ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.7;
+  margin: 0 0 2rem;
+  text-wrap: pretty;
+}
+.campusCopy .campusAction {
+  display: inline-block;
+  color: #172833;
+  background: #ffbf8f;
+  border-radius: 2rem;
+  padding: 0.85rem 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+.campusCopy .campusAction:hover {
+  background: #ffdbbf;
+}
+.enhanced .campusTrack {
+  display: flex;
+}
+.enhanced .campusPage {
+  flex: 0 0 100%;
+  min-height: 100svh;
+}
+@media (max-width: 799px) {
+  .campusPage {
+    min-height: 48rem;
+    align-items: flex-end;
+  }
+  .campusPage::before {
+    background: linear-gradient(0deg, #081722 0%, #081722ed 42%, #08172280 72%, #08172226 100%);
+  }
+  .campusCopy {
+    width: 100%;
+    padding: 9rem 6vw 3rem;
+  }
+}
+
+.enhanced [data-section-marker-anchor] {
+  position: absolute;
+  top: 8rem;
+  left: 0;
+  right: 0;
+}
+.campusCopy {
+  padding-top: 16rem;
+  padding-bottom: 4rem;
+}
+@media (max-width: 799px) {
+  .campusCopy {
+    padding-top: 17rem;
+    padding-bottom: 3rem;
+  }
+}
+
+/* Stack campus pages for the fragment dissolve between photos. */
+.enhanced .campusTrack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100svh;
+  isolation: isolate;
+}
+.enhanced .campusPage {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
