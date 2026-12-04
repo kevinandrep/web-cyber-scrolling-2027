@@ -98,16 +98,15 @@
   gap: 1rem;
 }
 .brand {
-  font-size: 1.95rem;
   font-weight: 800;
-  letter-spacing: -0.07em;
+  flex-shrink: 0;
+  gap: 0.65rem;
 }
-.brand::before {
-  content: "";
-  width: 0.45rem;
-  height: 1.8rem;
-  transform: skew(-14deg);
-  background: #ff9c51;
+.brandLogo {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
 }
 .brand span {
   font-size: 0.72rem;
@@ -231,6 +230,10 @@
   }
 }
 @media (max-width: 700px) {
+  .brandLogo {
+    width: 3rem;
+    height: 3rem;
+  }
   .brand span {
     display: none;
   }

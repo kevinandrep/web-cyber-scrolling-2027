@@ -62,6 +62,9 @@
   color: #e1fbff;
   text-decoration: none;
   font-weight: 600;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
 }
 .action:hover { background: #174c60; }
 .water {

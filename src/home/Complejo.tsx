@@ -8,7 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionMarker from "../components/SectionMarker";
 import { addSectionMarkerMotion } from "../components/section-marker-motion";
-import { Consultar } from "./Contacto";
+import ComplexVisitModal from "./ComplexVisitModal";
 import { complexScenes } from "./complejo-content";
 import { complexParticles, complexTravelDirection } from "./complejo-particles";
 import s from "./complejo.module.css";
@@ -18,6 +18,7 @@ export default function Complejo() {
   const root = useRef<HTMLElement>(null);
   const navigate = useRef<((index: number) => void) | null>(null);
   const [active, setActive] = useState(0);
+  const [visitOpen, setVisitOpen] = useState(false);
   const filterId = "water-" + useId().replace(/[^a-zA-Z0-9]/g, "");
 
   useLayoutEffect(() => {
@@ -179,7 +180,7 @@ export default function Complejo() {
             <p className={s.detail}>{scene.detail}</p>
             <h3>{scene.title}</h3>
             <p className={s.description}>{scene.description}</p>
-            <Consultar motivo={scene.motivo} className={s.action}>Consultar horarios y cómo llegar</Consultar>
+            <button type="button" className={s.action} aria-haspopup="dialog" aria-controls={scene.venueId} onClick={() => setVisitOpen(true)}>Consultar horarios y cómo llegar</button>
           </div>
         ))}
       </div>
@@ -190,6 +191,7 @@ export default function Complejo() {
           </button>
         ))}
       </div>
+      {visitOpen && <ComplexVisitModal onClosed={() => setVisitOpen(false)} />}
     </section>
   );
 }

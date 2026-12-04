@@ -1,0 +1,39 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(58rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 100px #031f3266;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: #071f32b8;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: backdrop-in 360ms ease both;
+}
+.dialog[data-closing="true"]::backdrop { animation: backdrop-out 240ms ease both; }
+.header { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.8rem 2rem 1.3rem; border-bottom: 1px solid var(--line); background: var(--paper); }
+.eyebrow { margin: 0 0 0.55rem; color: var(--steel); text-transform: uppercase; font-size: 0.75rem; font-weight: 750; letter-spacing: 0.12em; }
+.header h2 { margin: 0; font: 500 clamp(1.6rem, 3vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -0.03em; }
+.subtitle { margin: 0.6rem 0 0; color: var(--steel); font-size: 0.9rem; }
+.close { display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 2rem; background: transparent; color: var(--ink); cursor: pointer; font: inherit; font-size: 0.85rem; }
+.close:hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+.close:focus-visible { outline: 3px solid #82a847; outline-offset: 3px; }
+.body { padding: 1.6rem 2rem 2rem; }
+@keyframes backdrop-in { from { background: #071f3200; backdrop-filter: blur(0); } to { background: #071f32b8; backdrop-filter: blur(10px); } }
+@keyframes backdrop-out { from { background: #071f32b8; backdrop-filter: blur(10px); } to { background: #071f3200; backdrop-filter: blur(0); } }
+@media (max-width: 600px) {
+  .dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); border-radius: 1.1rem; }
+  .header { padding: 1.3rem 1.2rem; }
+  .body { padding: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .dialog::backdrop, .dialog[data-closing="true"]::backdrop { animation-duration: 100ms; } }

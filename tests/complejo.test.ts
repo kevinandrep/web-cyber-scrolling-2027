@@ -2,7 +2,7 @@ import test from "node:test";
 import { complexParticles, complexTravelDirection } from "../src/home/complejo-particles.ts";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { complexScenes } from "../src/home/complejo-content.ts";
+import { complexScenes, complexVisit } from "../src/home/complejo-content.ts";
 
 test("el complejo alterna entre las canchas naturales y la piscina con sus fotos locales", () => {
   assert.deepEqual(complexScenes.map(({ image }) => image), [
@@ -14,10 +14,17 @@ test("el complejo alterna entre las canchas naturales y la piscina con sus fotos
   }
 });
 
-test("las consultas del complejo distinguen las canchas de la piscina", () => {
-  assert.equal(complexScenes[0].motivo, "Consulta general");
-  assert.equal(complexScenes[1].motivo, "Piscina");
+test("las canchas y la piscina comparten la misma ventana de horarios y ubicación", () => {
+  assert.ok(complexScenes.every(({ venueId }) => venueId === complexVisit.id));
   assert.match(complexScenes[0].description, /grass natural/);
+  assert.equal(complexVisit.phone, "912345678");
+  assert.equal(complexVisit.poolDays, "Lunes a domingo");
+  assert.equal(complexVisit.poolHours, "9:00 a. m. a 7:00 p. m.");
+  assert.match(complexVisit.availability, /disponibilidad horaria/);
+  assert.match(complexVisit.availability, /academia de natación/);
+  assert.equal(complexVisit.address, "Av. Palián N° 1317, Huancayo 12001");
+  assert.ok(existsSync("public" + complexVisit.sketch.image));
+  assert.ok(existsSync("public" + complexVisit.sketch.original));
 });
 
 test("el avance hacia piscina usa agua y el regreso a canchas usa hojas", () => {

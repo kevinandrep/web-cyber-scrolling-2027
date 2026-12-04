@@ -1,0 +1,43 @@
+.information { display: grid; grid-template-columns: 0.9fr 1.2fr; gap: 1.6rem; align-items: start; }
+.hours { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: color-mix(in srgb, #a6c875 13%, var(--paper)); }
+.icon { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex-shrink: 0; color: var(--ink); }
+.icon svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hours h3, .location h3 { margin: 0; font-size: 1rem; font-weight: 750; }
+.days { margin: 0.65rem 0 0.35rem; font-size: 0.9rem; }
+.time { margin: 0; font-weight: 750; font-size: 1.05rem; line-height: 1.4; }
+.availability > p { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.65; color: var(--steel); }
+.availability .call {
+  --call-background: #d9edb8;
+  --call-foreground: #173c2b;
+  --call-hover: #c7e29c;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid #8da95e;
+  border-radius: 2rem;
+  background: var(--call-background);
+  color: var(--call-foreground);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+.availability .call:hover { background: var(--call-hover); color: var(--call-foreground); box-shadow: 0 3px 12px #102c3726; }
+.availability .call:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+:global(html[data-tema="oscuro"]) .availability .call { --call-background: #b9db92; --call-foreground: #102c24; --call-hover: #cce7a9; border-color: #cee8aa; }
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-tema])) .availability .call { --call-background: #b9db92; --call-foreground: #102c24; --call-hover: #cce7a9; border-color: #cee8aa; }
+}
+.location { margin-top: 1.7rem; }
+.mapHeading { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: 0.9rem; }
+.mapHeading p { margin: 0.4rem 0 0; color: var(--steel); font-size: 0.85rem; }
+.location .mapHeading a { color: var(--ink); font-weight: 650; font-size: 0.85rem; text-underline-offset: 3px; }
+.sketch { margin: 0; }
+.sketch > a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #f7f7ef; cursor: zoom-in; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch figcaption { margin: 0.65rem 0 0; color: var(--steel); font-size: 0.8rem; }
+@media (max-width: 650px) {
+  .information { grid-template-columns: 1fr; gap: 1rem; }
+  .mapHeading { align-items: flex-start; flex-direction: column; gap: 0.6rem; }
+}

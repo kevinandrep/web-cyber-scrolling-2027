@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CyberEngine, type CompanionCommand } from "./engine";
+import { bindRobotKeyboard } from "./keyboard";
 import s from "./cyber-companion.module.css";
 
 const reducedQuery = "(prefers-reduced-motion: reduce)";
@@ -22,6 +23,7 @@ export default function CyberCompanion() {
   const [activity, setActivity] = useState("Preparando animaciones…");
   const active = enabled ?? !reducedMotion;
   const canvas = useRef<HTMLCanvasElement>(null);
+  const speech = useRef<HTMLDivElement>(null);
   const hitbox = useRef<HTMLButtonElement>(null);
   const engine = useRef<CyberEngine | null>(null);
   const drag = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
@@ -34,6 +36,7 @@ export default function CyberCompanion() {
       instance = new CyberEngine({
         canvas: canvas.current,
         hitbox: hitbox.current,
+        speech: speech.current ?? undefined,
         onReady: () => { setReady(true); setError(false); },
         onError: () => setError(true),
         onActivity: setActivity,
@@ -48,6 +51,10 @@ export default function CyberCompanion() {
 
   useEffect(() => { engine.current?.setPaused(paused); }, [paused, active]);
   useEffect(() => { engine.current?.setFollow(follow); }, [follow, active]);
+  useEffect(() => {
+    if (!active || !ready || error || paused || !engine.current) return;
+    return bindRobotKeyboard(engine.current);
+  }, [active, ready, error, paused]);
 
   function command(action: CompanionCommand) {
     setPaused(false);
@@ -61,30 +68,21 @@ export default function CyberCompanion() {
   }
 
   return (
-    <div className={s.root} data-cyber-companion>
+    <div className={s.root} data-cyber-companion data-controls-open={open && active}>
       {active && (
         <>
           <canvas ref={canvas} className={s.canvas} aria-hidden="true" />
+          <div ref={speech} className={s.speech} hidden aria-hidden="true" />
           <button
             ref={hitbox}
             type="button"
             className={s.character}
+            data-robot-character
             hidden={!ready || error}
-            aria-label="Robot Cyber. Pulsa para saludar. Usa flechas para caminar, espacio para saltar, F para volar, S para sentarte y P para señalar."
+            aria-label="Robot Cyber. A/D o flechas laterales para moverte. Mantén W o flecha arriba para subir con el jetpack y suelta para caer. G saluda, B se sienta y P señala. Espacio para saltar desde el suelo."
             aria-describedby="robot-keyboard-help"
             title="Haz clic para saludar o arrástrame"
             onClick={() => { if (!ignoreClick.current) command("wave"); ignoreClick.current = false; }}
-            onKeyDown={(event) => {
-              if (["ArrowLeft", "ArrowRight", " ", "s", "S", "p", "P", "w", "W", "f", "F"].includes(event.key)) event.preventDefault();
-              if (event.key === "ArrowLeft" || event.key === "ArrowRight") { setPaused(false); engine.current?.key(event.key, true); }
-              else if (!event.repeat && event.key === " ") command("jump");
-              else if (!event.repeat && event.key.toLowerCase() === "s") command("sit");
-              else if (!event.repeat && event.key.toLowerCase() === "p") command("point");
-              else if (!event.repeat && event.key.toLowerCase() === "w") command("wave");
-              else if (!event.repeat && event.key.toLowerCase() === "f") command("fly");
-            }}
-            onKeyUp={(event) => engine.current?.key(event.key, false)}
-            onBlur={() => engine.current?.clearKeys()}
             onPointerDown={(event) => {
               if (event.button !== 0) return;
               drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
@@ -117,14 +115,35 @@ export default function CyberCompanion() {
             <p>{error ? "No se pudieron cargar los sprites. Vuelve a activar el robot." : ready ? paused ? "En pausa" : activity : "Cargando los movimientos del robot…"}</p>
             <div className={s.actions}>
               <button type="button" disabled={!ready || error} onClick={() => command("explore")}>Explorar</button>
-              <button type="button" disabled={!ready || error} onClick={() => command("fly")}>Volar con jetpack</button>
+              <button
+                type="button"
+                disabled={!ready || error}
+                onPointerDown={(event) => {
+                  if (event.button !== 0) return;
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  setPaused(false);
+                  engine.current?.key("jetpack", true);
+                }}
+                onPointerUp={() => engine.current?.key("jetpack", false)}
+                onPointerCancel={() => engine.current?.key("jetpack", false)}
+                onBlur={() => engine.current?.key("jetpack", false)}
+                onKeyDown={(event) => {
+                  if (event.key !== " " && event.key !== "Enter") return;
+                  event.preventDefault();
+                  setPaused(false);
+                  engine.current?.key("jetpack", true);
+                }}
+                onKeyUp={(event) => {
+                  if (event.key === " " || event.key === "Enter") engine.current?.key("jetpack", false);
+                }}
+              >Mantén para volar (W / ↑)</button>
               <button type="button" disabled={!ready || error} onClick={() => command("jump")}>Saltar</button>
-              <button type="button" disabled={!ready || error} onClick={() => command("wave")}>Saludar</button>
+              <button type="button" disabled={!ready || error} onClick={() => command("wave")}>Saludar (G)</button>
               <button type="button" disabled={!ready || error} onClick={() => command("point")}>Señalar</button>
-              <button type="button" disabled={!ready || error} onClick={() => command("sit")}>Sentarse / levantarse</button>
+              <button type="button" disabled={!ready || error} onClick={() => command("sit")}>Sentarse / levantarse (B)</button>
             </div>
             <label><input type="checkbox" checked={follow} onChange={(event) => setFollow(event.target.checked)} /> Seguir el cursor</label>
-            <p id="robot-keyboard-help" className={s.help}>Arrastra el personaje o selecciónalo con Tab: flechas para caminar, espacio para saltar, F para volar, W para saludar, S para sentarse y P para señalar.</p>
+            <p id="robot-keyboard-help" className={s.help}>Mantén W o ↑ para subir automáticamente con el jetpack; suelta para apagarlo y caer. A/D o ←/→ te desplazan y orientan mientras vuelas. Espacio salta desde el suelo. G saluda, B se sienta y P señala. El teclado queda libre mientras escribes en un formulario.</p>
             <div className={s.footer}>
               <button type="button" onClick={() => setPaused((value) => !value)} disabled={!ready || error}>{paused ? "Reanudar" : "Pausar"}</button>
               <button type="button" onClick={hide}>Ocultar robot</button>
@@ -143,7 +162,7 @@ export default function CyberCompanion() {
           <span aria-hidden="true">◉</span> {active ? "Robot Cyber" : "Activar Robot Cyber"}
         </button>
       </div>
-      {!open && <span id="robot-keyboard-help" className={s.srOnly}>Con el personaje enfocado: flechas para caminar, espacio para saltar, F para volar, W para saludar, S para sentarse, P para señalar. Abre Robot Cyber para pausar u ocultar.</span>}
+      {!open && <span id="robot-keyboard-help" className={s.srOnly}>Con el robot activo y sin pausa: mantén W o flecha arriba para subir con el jetpack y suelta para caer. A/D o flechas laterales te desplazan y orientan. G saluda, B se sienta y P señala. Espacio salta desde el suelo. No necesitas enfocar al personaje. Abre Robot Cyber para pausar u ocultar.</span>}
     </div>
   );
 }

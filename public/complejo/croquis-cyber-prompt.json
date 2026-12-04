@@ -1,0 +1,48 @@
+{
+  "mode": "built-in image_gen",
+  "prompt": "Use case: infographic-diagram. Create a polished AI-illustrated LOCATION SKETCH MAP / CROQUIS for the Cyber sports complex in Huancayo, Peru. Landscape 1536x1024. Crisp flat editorial illustration, spacious blocks, attractive institutional sage green, muted teal, warm off-white background and dark navy high-contrast large Spanish typography. This is a SCHEMATIC CROQUIS, not a navigation screenshot. No Google logos, no app UI. Main goal: identify \"COMPLEJO DEPORTIVO CYBER\" and address \"Av. Palián N° 1317\" with subtitle \"Huancayo 12001\", highlighted with a large navy/green location pin and tiny illustration of a swimming pool and grass football court at upper right.\nGeographic constraints, NORTH UP: Cyber target latitude -12.0280375, longitude -75.1877396. UPLA campus (-12.041284,-75.191486) is SOUTH and slightly WEST of Cyber, Universidad Continental campus (-12.04795,-75.19871) is farther SOUTHWEST, Parque de la Identidad Huanca (-12.04911,-75.19783) is just SOUTH/EAST of Continental. Do not invert these relative positions. Illustrative compressed scale allowed, no distance numbers or estimated travel times. A single principal broad road corridor runs diagonally from lower left toward upper right, its SOUTHWEST segment labeled \"Av. Calmell del Solar\" and its NORTHEAST segment labeled \"Av. Palián\", based on the avenue's continuation through Chorrillos and Palián. Put UPLA near the middle-right/southern part of this corridor, below Cyber. Put \"Colegio La Asunción\" as a smaller reference along the Palián corridor SOUTHWEST of Cyber, with small school icon. The latter is an approximate landmark, not an exact intersection. At the lower left place Universidad Continental with a university icon and the street label \"Av. San Carlos\" immediately beside it. The Parque de la Identidad Huanca is a small green illustrated park just below and slightly right of Continental. Do NOT fabricate a direct street linking Continental to Cyber or assert that San Carlos intersects Palián at a particular junction. Connect this wider southwest reference cluster to the main corridor with a dashed thin GUIDE line labeled \"Referencia del sector San Carlos\", visibly different from the solid road. No turn-by-turn route, no one-way arrows, no invented minor street grid or unlabeled intersections.\nAdd a tasteful compact separate LEGEND CARD on the upper left labeled \"Otra referencia en Palián\" with a medical building icon and text \"Posta de Palián\" / \"Calle Santa Rosa\". Do NOT place a precise map pin for the health post because exact coordinates are unverified. Small north compass at top, leave whitespace around all labels. Main title upper left \"CÓMO LLEGAR A CYBER\" beneath that \"Palián · Huancayo\". Main map takes most of canvas; all labels legible and non-overlapping. Large destination callout on right with exact words \"COMPLEJO DEPORTIVO CYBER\", \"Av. Palián N° 1317\", \"Huancayo 12001\". Label UPLA as \"UPLA\" with smaller \"Universidad Peruana Los Andes\". Label Continental \"Universidad Continental\". Label park \"Parque de la Identidad Huanca\". At bottom a discreet single line \"Croquis referencial · No está a escala\". Keep colors clean and high contrast: white streets edged in grey-green, navy labels, sage greenery, teal pool, destination in rich dark green. No extra landmarks or invented businesses. Flat cartographic layout, no 3D perspective. Spell every place name exactly as specified.",
+  "address": "Av. Palián N°1317, Huancayo 12001",
+  "targetCoordinates": {
+    "latitude": -12.0280375,
+    "longitude": -75.1877396
+  },
+  "sources": [
+    {
+      "url": "https://ucontinental.edu.pe/campus/huancayo/",
+      "verified": "Campus Huancayo: Av. San Carlos 1980."
+    },
+    {
+      "url": "https://upla.edu.pe/wp-content/uploads/2023/06/Prospecto-y-reglamento-de-admision-2023-1.pdf",
+      "verified": "Campus universitario de Chorrillos–Palián."
+    },
+    {
+      "url": "https://www.regionjunin.gob.pe/documentos_region/2015/2015-11-09/GRJ-130910ea0bb9d0994ddb1e36217f7bfab18d85.pdf",
+      "verified": "Colegio La Asunción: carretera Palián 1020, km 5."
+    },
+    {
+      "url": "https://documentos.munihuancayo.gob.pe/documentos/2018/pdsc_2018.pdf",
+      "verified": "Puesto de salud en calle Santa Rosa 441, Palián. Se representa en leyenda porque no se verificaron coordenadas exactas."
+    },
+    {
+      "url": "https://mapcarta.com/es/27811650",
+      "verified": "Parque de la Identidad Huanca: -12.04911, -75.19783."
+    },
+    {
+      "url": "https://mapcarta.com/W430254276",
+      "verified": "Universidad Continental: -12.04795, -75.19871."
+    },
+    {
+      "url": "https://es.wikipedia.org/wiki/Universidad_Peruana_Los_Andes",
+      "verified": "UPLA: -12.041284, -75.191486."
+    },
+    {
+      "url": "https://www2.congreso.gob.pe/Sicr/MesaDirectiva/sipfr2011.nsf/4ADCFEF529977F150525861C00544DCE/%24FILE/TitoOrtegaErwin_Octubre2020.pdf",
+      "verified": "Av. Palián como continuación del eje Mártires del Periodismo / Calmell del Solar."
+    }
+  ],
+  "notes": [
+    "Croquis referencial: posiciones y escala simplificadas; no es cartografía para navegación giro a giro.",
+    "No se representan intersecciones precisas no verificadas ni tiempos de viaje.",
+    "Se omitió Parque Grau para mantener el enfoque del croquis en las referencias seleccionadas."
+  ]
+}

@@ -36,7 +36,7 @@ function Apartado({ icon, title, id, children, footer }: {
 }) {
   const illustration = icon === "community" ? null : institutionIllustrations[icon];
   return (
-    <li className={s.item} data-institution-item data-icon-name={icon}>
+    <li className={s.item} data-institution-item data-icon-name={icon} data-robot-context={icon === "history" ? "historia" : icon === "hymn" ? "himno" : "institucion"}>
       <div className={s.rail} aria-hidden="true">
         <div className={s.icon}><InstitutionIcon name={icon} /></div>
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Consultar } from "./Contacto";
 import s from "../app/site.module.css";
@@ -173,12 +174,25 @@ export default function Cabecera() {
   }
   return (
     <header ref={header} className={s.header}>
-      <a className={s.brand} href="#principal">
-        Cyber
+      <a
+        className={s.brand}
+        href="#principal"
+        aria-label="Corporación Educativa Cyber — Inicio"
+      >
+        <Image
+          className={s.brandLogo}
+          src="/hero/corporacioncyber-logo.png"
+          alt=""
+          width={56}
+          height={56}
+          priority
+        />
         <span>
           Corporación
           <br />
           Educativa
+          <br />
+          Cyber
         </span>
       </a>
       <nav

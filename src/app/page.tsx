@@ -69,7 +69,7 @@ export default function Home() {
               <SectionMarker title="Nuestras sedes" subtitle="Tres locales para crecer" />
               <div data-campus-track className={r.campusTrack}>
                 {locales.map((local) => (
-                  <article key={local.nombre} data-campus className={r.campusPage}>
+                  <article key={local.nombre} data-campus data-robot-context={local.nivel.toLowerCase()} className={r.campusPage}>
                     <div className={r.campusPhoto}>
                       <Image src={local.imagen} alt={"Fachada del local " + local.nombre} fill sizes="100vw" />
                     </div>
