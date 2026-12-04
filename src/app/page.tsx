@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Footer from "../components/Footer";
 import ServiceIcon from "../components/ServiceIcon";
 import { serviceVisuals } from "../home/service-visuals";
 import type { CSSProperties } from "react";
@@ -135,11 +136,7 @@ export default function Home() {
         </Recorrido>
         <Contacto />
       </main>
-      <footer className={s.footer}>
-        <b>Corporación Educativa Cyber</b>
-        <a href="#documentos">Documentos institucionales</a>
-        <a href="#contacto">Contacto</a>
-      </footer>
+      <Footer />
     </ConsultaProvider>
   );
 }

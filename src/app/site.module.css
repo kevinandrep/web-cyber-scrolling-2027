@@ -56,8 +56,7 @@
 .body summary {
   cursor: pointer;
 }
-.header,
-.footer {
+.header {
   display: flex;
   align-items: center;
   gap: 1.2rem;
@@ -208,12 +207,6 @@
   border-radius: 2rem;
   font-weight: 650;
 }
-.footer {
-  flex-wrap: wrap;
-}
-.footer b {
-  margin-right: auto;
-}
 @media (max-width: 1150px) {
   .menuButton {
     display: block;
@@ -244,10 +237,6 @@
   .contact,
   .contact form {
     grid-template-columns: 1fr;
-  }
-  .footer {
-    align-items: start;
-    flex-direction: column;
   }
 }
 
