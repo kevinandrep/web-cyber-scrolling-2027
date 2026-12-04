@@ -12,34 +12,36 @@
   width: fit-content;
   max-width: calc(100% - 12vw);
   margin-left: 6vw;
-  padding: 1rem 1.6rem 1rem 1rem;
-  border: 1px solid #ffffff38;
+  padding: 1.1rem 1.7rem 1.1rem 1.2rem;
+  border: 1px solid #d9ebacb3;
   border-radius: 0.25rem 1.25rem 1.25rem 0.25rem;
-  background: #102634ed;
-  color: #fff;
-  box-shadow: 0 8px 32px #0004;
+  background: linear-gradient(125deg, #e0efbbf5, #bfdc91f5 55%, #a6c875f5);
+  color: #173c2b;
+  box-shadow: 0 12px 34px #102c3738, inset 0 1px 0 #ffffff80;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transform-origin: left center;
 }
 .accent {
-  width: 0.3rem;
+  width: 0.35rem;
   border-radius: 1rem;
-  background: #ffbf8f;
+  background: linear-gradient(#467b41, #235b4b);
 }
 .marker h2 {
   margin: 0;
-  font: 500 clamp(1.4rem, 2vw, 2rem)/1.15 Georgia, serif;
+  font: 600 clamp(1.8rem, 2.4vw, 2.65rem)/1.1 Georgia, serif;
   letter-spacing: -0.035em;
 }
 .marker p {
   margin: 0.3rem 0 0;
-  font-size: 0.875rem;
-  color: #e1eaf0;
+  font-size: 1rem;
+  color: #315336;
 }
 @media (max-width: 799px) {
   .marker {
-    padding: 0.8rem 1.1rem;
+    padding: 0.9rem 1.15rem;
     gap: 0.8rem;
   }
+  .marker h2 { font-size: 1.65rem; }
+  .marker p { font-size: 0.875rem; }
 }

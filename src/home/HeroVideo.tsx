@@ -20,7 +20,8 @@ export default function HeroVideo() {
     function synchronize() {
       if (!element) return;
       const allowed = manualPause.current === false || (manualPause.current === null && !motion.matches);
-      if (visible && !document.hidden && allowed) {
+      if (visible && getComputedStyle(hero!).visibility !== "hidden" && !document.hidden && allowed) {
+        if (!element.paused) return;
         void element.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
       } else {
         element.pause();
@@ -31,10 +32,13 @@ export default function HeroVideo() {
       synchronize();
     }, { threshold: 0.05 });
     observer.observe(hero);
+    const visibility = new MutationObserver(synchronize);
+    visibility.observe(hero, { attributes: true, attributeFilter: ["style"] });
     motion.addEventListener("change", synchronize);
     document.addEventListener("visibilitychange", synchronize);
     return () => {
       observer.disconnect();
+      visibility.disconnect();
       motion.removeEventListener("change", synchronize);
       document.removeEventListener("visibilitychange", synchronize);
       element.pause();

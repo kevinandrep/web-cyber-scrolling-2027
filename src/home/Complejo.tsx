@@ -1,7 +1,9 @@
 "use client";
 
+import { getSectionDestination, registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
+import { PageSceneContext } from "../components/page-scene-context";
 import Image from "next/image";
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useContext, useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionMarker from "../components/SectionMarker";
@@ -12,6 +14,7 @@ import { complexParticles, complexTravelDirection } from "./complejo-particles";
 import s from "./complejo.module.css";
 
 export default function Complejo() {
+  const sequence = useContext(PageSceneContext);
   const root = useRef<HTMLElement>(null);
   const navigate = useRef<((index: number) => void) | null>(null);
   const [active, setActive] = useState(0);
@@ -25,8 +28,10 @@ export default function Complejo() {
     media.add({
       motion: "(prefers-reduced-motion: no-preference)",
       desktop: "(min-width: 800px) and (min-height: 601px)",
+      cinematic: "(min-width: 1000px) and (min-height: 700px)",
     }, (context) => {
       if (!context.conditions?.motion) return;
+      const inSequence = Boolean(sequence && context.conditions.cinematic);
       const photos = section.querySelectorAll("[data-complex-photo]");
       const copies = section.querySelectorAll("[data-complex-copy]");
       const displacement = section.querySelector("[data-water-displacement]");
@@ -53,7 +58,7 @@ export default function Complejo() {
           section.dataset.transitioning = String(time >= 1.5 && time <= 4.2);
           previousTime = time;
         },
-        scrollTrigger: {
+        scrollTrigger: inSequence ? undefined : {
           trigger: section,
           start: context.conditions.desktop ? "top top" : "top 30%",
           end: context.conditions.desktop ? "+=200%" : "bottom top",
@@ -62,6 +67,7 @@ export default function Complejo() {
           invalidateOnRefresh: true,
         },
       });
+      if (inSequence) timeline.pause();
       timeline.addLabel("courts", 0.75);
       timeline.fromTo(copies[0], { x: 40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6 }, 0.1);
       timeline.to(photos[0], { scale: 1.07, duration: 2.8 }, 0);
@@ -102,13 +108,25 @@ export default function Complejo() {
       timeline.addLabel("pool", 4.5);
       timeline.to(copies[1], { autoAlpha: 0, y: -24, duration: 0.45 }, 5.5);
       if (marker) addSectionMarkerMotion(timeline, marker, 5.5);
+      if (inSequence && sequence) sequence.current.set("complejo", { element: section, timeline });
+      const unregisterNavigation = context.conditions.desktop && !inSequence ? registerSectionNavigation("complejo", () => ({
+        start: timeline.scrollTrigger!.start,
+        end: timeline.scrollTrigger!.end,
+        target: timelineScrollPosition(timeline.scrollTrigger!.start, timeline.scrollTrigger!.end, timeline.labels.courts, timeline.duration()),
+      })) : () => {};
       navigate.current = (index) => {
         const trigger = timeline.scrollTrigger;
-        if (!trigger) return;
+        if (!trigger) {
+          const destination = getSectionDestination(index === 0 ? "complejo-canchas" : "complejo-piscina");
+          if (destination) window.scrollTo({ top: destination.target, behavior: "smooth" });
+          return;
+        }
         const time = timeline.labels[index === 0 ? "courts" : "pool"];
         window.scrollTo({ top: trigger.start + time / timeline.duration() * (trigger.end - trigger.start), behavior: "smooth" });
       };
       return () => {
+        unregisterNavigation();
+        if (sequence?.current.get("complejo")?.timeline === timeline) sequence.current.delete("complejo");
         navigate.current = null;
         section.classList.remove(s.animated);
         delete section.dataset.transitionDirection;
@@ -116,7 +134,7 @@ export default function Complejo() {
       };
     });
     return () => media.revert();
-  }, [filterId]);
+  }, [filterId, sequence]);
 
   return (
     <section id="complejo" tabIndex={-1} ref={root} className={s.section} aria-label="Complejo Deportivo Cyber">

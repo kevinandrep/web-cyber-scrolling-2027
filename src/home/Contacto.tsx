@@ -34,12 +34,14 @@ export function Consultar({
   motivo,
   sede,
   className,
-}: Consulta & { children: ReactNode; className?: string }) {
+  current,
+}: Consulta & { children: ReactNode; className?: string; current?: boolean }) {
   const { elegir } = useContext(Contexto);
   return (
     <a
       href="#contacto"
       className={className}
+      aria-current={current ? "location" : undefined}
       onClick={() => elegir({ motivo, sede })}
     >
       {children}

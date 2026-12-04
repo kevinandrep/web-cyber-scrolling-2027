@@ -2,20 +2,143 @@
 import { useEffect, useRef, useState } from "react";
 import { Consultar } from "./Contacto";
 import s from "../app/site.module.css";
+import {
+  activePinnedSection,
+  activeVisibleSection,
+  getSectionDestination,
+  navigationChangeEvent,
+} from "../lib/section-navigation";
 
 const enlaces = [
-  ["Institución", "institucion"],
+  ["Inicio", "inicio"],
   ["Sedes", "sedes"],
   ["Talleres", "talleres"],
   ["Servicios", "servicios"],
   ["Complejo deportivo", "complejo"],
-  ["Noticias", "noticias"],
+  ["Institución", "institucion"],
 ];
 
 export default function Cabecera() {
   const [abierto, abrir] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const ids = [...enlaces.map(([, id]) => id), "contacto"];
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const pinned = activePinnedSection(window.scrollY, ids);
+      const bounds = ids.flatMap((id) => {
+        const element = document.getElementById(id);
+        if (!element || getComputedStyle(element).visibility === "hidden")
+          return [];
+        const rect = element.getBoundingClientRect();
+        return [{ id, top: rect.top, bottom: rect.bottom }];
+      });
+      const probe =
+        (header.current?.getBoundingClientRect().height ?? 100) + 65;
+      const atBottom =
+        window.scrollY > 0 &&
+        window.scrollY + innerHeight >=
+          document.documentElement.scrollHeight - 2;
+      setActive(
+        pinned ??
+          (atBottom
+            ? bounds
+                .filter(({ top, bottom }) => top < innerHeight && bottom > 0)
+                .at(-1)?.id
+            : null) ??
+          activeVisibleSection(bounds, probe),
+      );
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    function go(id: string, updateHistory: boolean) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      const offset =
+        (header.current?.getBoundingClientRect().height ?? 100) + 16;
+      const target =
+        getSectionDestination(id)?.target ??
+        window.scrollY + element.getBoundingClientRect().top - offset;
+      window.scrollTo({
+        top: Math.max(0, target),
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+      if (updateHistory && location.hash !== "#" + id)
+        history.pushState(null, "", "#" + encodeURIComponent(id));
+      abrir(false);
+    }
+    function navigate(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const anchor = (event.target as Element).closest<HTMLAnchorElement>(
+        "a[href]",
+      );
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target !== "_self")
+      )
+        return;
+      const url = new URL(anchor.href, location.href);
+      if (
+        url.origin !== location.origin ||
+        url.pathname !== location.pathname ||
+        url.search !== location.search ||
+        !url.hash
+      )
+        return;
+      let id: string;
+      try {
+        id = decodeURIComponent(url.hash.slice(1));
+      } catch {
+        return;
+      }
+      if (!document.getElementById(id)) return;
+      event.preventDefault();
+      go(id, true);
+    }
+    function followHash() {
+      if (location.hash) {
+        try {
+          go(decodeURIComponent(location.hash.slice(1)), false);
+        } catch {
+          /* Keep malformed hashes untouched. */
+        }
+      }
+    }
+    document.addEventListener("click", navigate);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener(navigationChangeEvent, schedule);
+    window.addEventListener("popstate", followHash);
+    const initial = requestAnimationFrame(() => {
+      followHash();
+      schedule();
+    });
+    schedule();
+    return () => {
+      cancelAnimationFrame(initial);
+      cancelAnimationFrame(frame);
+      document.removeEventListener("click", navigate);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener(navigationChangeEvent, schedule);
+      window.removeEventListener("popstate", followHash);
+    };
+  }, []);
   useEffect(() => {
     const element = header.current;
     function actualizarScroll() {
@@ -65,11 +188,17 @@ export default function Cabecera() {
         onClick={() => abrir(false)}
       >
         {enlaces.map(([nombre, id]) => (
-          <a key={id} href={"#" + id}>
+          <a
+            key={id}
+            href={"#" + id}
+            aria-current={active === id ? "location" : undefined}
+          >
             {nombre}
           </a>
         ))}
-        <Consultar motivo="Admisiones">Admisiones</Consultar>
+        <Consultar motivo="Admisiones" current={active === "contacto"}>
+          Admisiones
+        </Consultar>
       </nav>
       <div>
         <button onClick={cambiarTema}>

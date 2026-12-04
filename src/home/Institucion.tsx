@@ -1,7 +1,9 @@
 "use client";
 
+import { registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
+import { PageSceneContext } from "../components/page-scene-context";
 import Image from "next/image";
-import { useLayoutEffect, useRef, type ReactNode, type CSSProperties } from "react";
+import { useContext, useLayoutEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionMarker from "../components/SectionMarker";
@@ -68,6 +70,7 @@ function Apartado({ icon, title, id, children, footer }: {
 }
 
 export default function Institucion() {
+  const sequence = useContext(PageSceneContext);
   const root = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const section = root.current;
@@ -106,14 +109,16 @@ export default function Institucion() {
       }
       if (context.conditions.desktop) {
         section.classList.add(s.book);
+        const inSequence = Boolean(sequence);
         let scrollLength = 1;
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
+          scrollTrigger: inSequence ? undefined : {
             trigger: section, start: "top top", end: () => "+=" + innerHeight * scrollLength,
             pin: true, scrub: 1.5, anticipatePin: 1, invalidateOnRefresh: true,
           },
         });
+        if (inSequence) timeline.pause();
         gsap.set(pages, { autoAlpha: 0, rotationY: 0, transformOrigin: "0% 50%" });
         let cursor = 0.55;
         pages.forEach((page, index) => {
@@ -138,21 +143,22 @@ export default function Institucion() {
         });
         if (marker) addSectionMarkerMotion(timeline, marker, timeline.duration() + 0.4);
         scrollLength = timeline.duration() * 0.48;
-        const seek = (event: MouseEvent) => {
-          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          if (!(event.target as Element).closest('a[href="#documentos"]')) return;
-          const trigger = timeline.scrollTrigger;
-          if (!trigger) return;
-          event.preventDefault();
-          const time = timeline.labels["page-documents"];
-          window.scrollTo({ top: trigger.start + time / timeline.duration() * (trigger.end - trigger.start), behavior: "smooth" });
-          history.replaceState(null, "", "#documentos");
-        };
-        document.addEventListener("click", seek);
-        ScrollTrigger.refresh();
+        const position = (time: number) => timelineScrollPosition(timeline.scrollTrigger!.start, timeline.scrollTrigger!.end, time, timeline.duration());
+        if (sequence) sequence.current.set("institucion", { element: section, timeline });
+        const unregisterInstitution = inSequence ? () => {} : registerSectionNavigation("institucion", () => ({
+          start: timeline.scrollTrigger!.start, end: timeline.scrollTrigger!.end,
+          target: position(timeline.labels["page-history"]),
+        }));
+        const unregisterDocuments = inSequence ? () => {} : registerSectionNavigation("documentos", () => ({
+          start: position(timeline.labels["page-documents"]), end: timeline.scrollTrigger!.end,
+          target: position(timeline.labels["page-documents"]), activeId: "institucion",
+        }));
+        if (!inSequence) ScrollTrigger.refresh();
         return () => {
           section.classList.remove(s.book);
-          document.removeEventListener("click", seek);
+          if (sequence?.current.get("institucion")?.timeline === timeline) sequence.current.delete("institucion");
+          unregisterInstitution();
+          unregisterDocuments();
         };
       }
       for (const page of pages) {
@@ -173,7 +179,7 @@ export default function Institucion() {
       }
     });
     return () => media.revert();
-  }, []);
+  }, [sequence]);
 
   return (
     <section id="institucion" ref={root} className={s.section} aria-label="Institución">

@@ -3,6 +3,7 @@
 import { SectionTransitionContext } from "../components/section-transition-context";
 import SectionMarker from "../components/SectionMarker";
 import { addSectionMarkerMotion } from "../components/section-marker-motion";
+import { registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
 import Image from "next/image";
 import {
   useContext,
@@ -34,6 +35,7 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
         motion:
           "(min-height: 601px) and (prefers-reduced-motion: no-preference)",
         desktop: "(min-width: 800px)",
+        cinematic: "(min-width: 1000px) and (min-height: 700px)",
       },
       (context) => {
         if (!context.conditions?.motion) return;
@@ -154,6 +156,11 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
         );
         const marker = section.querySelector("[data-section-marker]");
         if (marker) addSectionMarkerMotion(scroll, marker, exitAt + 0.2);
+        const unregisterNavigation = inStage ? () => {} : registerSectionNavigation("talleres", () => ({
+          start: scroll.scrollTrigger!.start,
+          end: scroll.scrollTrigger!.end,
+          target: timelineScrollPosition(scroll.scrollTrigger!.start, scroll.scrollTrigger!.end, 0.8, scroll.duration()),
+        }));
         let drag: { id: number; x: number; start: number } | null = null;
         let dragged = false;
         function down(event: PointerEvent) {
@@ -203,6 +210,7 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
         window.addEventListener("resize", render);
         render();
         return () => {
+          unregisterNavigation();
           entrance?.kill();
           if (transition?.current === scroll) transition.current = null;
           section.classList.remove(s.layered);

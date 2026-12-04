@@ -79,6 +79,17 @@
 .header a:hover {
   text-decoration: underline;
 }
+.header nav a {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.7rem;
+  transition: background 200ms ease, box-shadow 200ms ease;
+}
+.header nav a[aria-current="location"] {
+  background: color-mix(in srgb, #a6c875 25%, var(--paper));
+  box-shadow: inset 0 -3px 0 #82a847;
+  color: var(--ink);
+  text-decoration: none;
+}
 .header nav,
 .header > div,
 .brand {
@@ -252,3 +263,5 @@
     transition: none;
   }
 }
+
+.header nav { gap: 0.35rem; }

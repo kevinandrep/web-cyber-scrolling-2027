@@ -42,7 +42,7 @@ export default function Home() {
       <Cabecera />
       <main id="principal">
         <Recorrido>
-          <section className={r.hero} data-hero>
+          <section id="inicio" className={r.hero} data-hero>
             <HeroVideo />
             <div className={r.curtain} data-curtain aria-hidden="true" />
             <div className={r.shade} />
@@ -131,18 +131,13 @@ export default function Home() {
             </div>
           </section>
           <Complejo />
+          <Institucion />
         </Recorrido>
-        <Institucion />
-        <section id="noticias" className={s.section}>
-          <h2>Noticias y comunicados</h2>
-          <p>Aún no hay publicaciones disponibles.</p>
-        </section>
         <Contacto />
       </main>
       <footer className={s.footer}>
         <b>Corporación Educativa Cyber</b>
         <a href="#documentos">Documentos institucionales</a>
-        <a href="#noticias">Noticias</a>
         <a href="#contacto">Contacto</a>
       </footer>
     </ConsultaProvider>

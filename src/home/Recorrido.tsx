@@ -1,7 +1,10 @@
 "use client";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PageSceneContext, type PageScene } from "../components/page-scene-context";
+import { buildDepthSequence, type DepthScene } from "./build-depth-sequence";
 import { SectionTransitionContext } from "../components/section-transition-context";
 import { addSectionMarkerMotion } from "../components/section-marker-motion";
 import s from "./recorrido.module.css";
@@ -11,19 +14,28 @@ import { campusDissolve } from "./campus-dissolve";
 export default function Recorrido({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const workshopTimeline = useRef<gsap.core.Timeline | null>(null);
+  const sceneTimelines = useRef(new Map<string, PageScene>());
   useLayoutEffect(() => {
     const el = root.current;
     if (!el) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add(
-      "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
-      () => {
+      {
+        desktop: "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
+        cinematic: "(min-width: 1000px) and (min-height: 700px)",
+      },
+      (context) => {
+        if (!context.conditions?.desktop) return;
+        const cinematic = Boolean(context.conditions.cinematic);
+        const localScenes: DepthScene[] = [];
+        const navigationCleanups: (() => void)[] = [];
+        if (cinematic) el.classList.add(s.cinematic);
         const select = gsap.utils.selector(el);
-        const hero = select("[data-hero]")[0];
+        const hero = select("[data-hero]")[0] as HTMLElement;
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
+          scrollTrigger: cinematic ? undefined : {
             trigger: hero,
             start: "top top",
             end: "+=150%",
@@ -55,10 +67,23 @@ export default function Recorrido({ children }: { children: ReactNode }) {
             { y: 0, opacity: 1, duration: 0.45 },
             0.6,
           );
+        if (cinematic) localScenes.push({
+          id: "inicio", element: hero, timeline,
+          targets: [{ id: "inicio", time: 0 }, { id: "principal", time: 0 }],
+        });
         const stages = [
           [select("[data-campus-stage]")[0], select("[data-campus-track]")[0]],
         ] as [HTMLElement, HTMLElement][];
-        const navigationCleanups: (() => void)[] = [];
+        if (!cinematic) {
+          for (const id of ["inicio", "principal"]) {
+            navigationCleanups.push(registerSectionNavigation(id, () => ({
+              start: timeline.scrollTrigger!.start,
+              end: timeline.scrollTrigger!.end,
+              target: 0,
+              activeId: "inicio",
+            })));
+          }
+        }
         for (const [stage, track] of stages) {
           stage.classList.add(s.enhanced);
           const panels = Array.from(track.children);
@@ -76,7 +101,7 @@ export default function Recorrido({ children }: { children: ReactNode }) {
           // Text and page movement share one scrubbed timeline, avoiding drift.
           const pages = gsap.timeline({
             defaults: { ease: "none" },
-            scrollTrigger: {
+            scrollTrigger: cinematic ? undefined : {
               trigger: stage,
               pin: true,
               start: "top top",
@@ -140,21 +165,36 @@ export default function Recorrido({ children }: { children: ReactNode }) {
               pages.add(workshopAnimation, departure + 1.25);
               workshopAnimation.paused(false);
               pages.addLabel("workshops", departure + 1.75);
-              // Native anchors cannot seek into a section that shares a pinned stage.
-              const navigateToWorkshops = (event: MouseEvent) => {
-                if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                const anchor = (event.target as Element).closest<HTMLAnchorElement>('a[href="#talleres"]');
-                const trigger = pages.scrollTrigger;
-                if (!anchor || !trigger) return;
-                event.preventDefault();
-                const progress = pages.labels.workshops / pages.duration();
-                window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: "smooth" });
-                history.replaceState(null, "", "#talleres");
-              };
-              document.addEventListener("click", navigateToWorkshops);
-              navigationCleanups.push(() => document.removeEventListener("click", navigateToWorkshops));
+
             }
             pages.addLabel("stage-exit");
+          }
+          if (cinematic) {
+            const boundary = pages.labels.workshops - 0.7;
+            localScenes.push({
+              id: "sedes", element: stage.closest<HTMLElement>("#sedes")!, timeline: pages,
+              targets: [
+                { id: "sedes", time: pages.labels["campus-0"], to: boundary },
+                { id: "talleres", time: pages.labels.workshops + 0.3, from: boundary, activeId: "talleres" },
+              ],
+            });
+          } else {
+            const position = (time: number) => {
+              const trigger = pages.scrollTrigger!;
+              return timelineScrollPosition(trigger.start, trigger.end, time, pages.duration());
+            };
+            const workshopStart = () => position(pages.labels.workshops - 0.7);
+            navigationCleanups.push(registerSectionNavigation("sedes", () => ({
+              start: pages.scrollTrigger!.start,
+              end: workshops && workshopAnimation ? workshopStart() : pages.scrollTrigger!.end,
+              target: position(pages.labels["campus-0"] ?? 0.7),
+            })));
+            if (workshops && workshopAnimation) {
+              navigationCleanups.push(registerSectionNavigation("talleres", () => ({
+                start: workshopStart(), end: pages.scrollTrigger!.end,
+                target: position(pages.labels.workshops + 0.3),
+              })));
+            }
           }
         }
         const serviceStage = select("[data-services-stage]")[0] as HTMLElement;
@@ -181,7 +221,7 @@ export default function Recorrido({ children }: { children: ReactNode }) {
         renderServices();
         const serviceTimeline = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: {
+          scrollTrigger: cinematic ? undefined : {
             trigger: serviceStage,
             pin: true,
             scrub: 1.5,
@@ -222,8 +262,36 @@ export default function Recorrido({ children }: { children: ReactNode }) {
         serviceTimeline.to(serviceStage.querySelector("." + s.serviceIntro), {
           autoAlpha: 0, x: -60, duration: 0.45,
         }, serviceExitAt);
+        if (cinematic) {
+          localScenes.push({
+            id: "servicios", element: serviceStage.closest<HTMLElement>("#servicios")!, timeline: serviceTimeline,
+            targets: [{ id: "servicios", time: 0.9 }],
+          });
+          const complex = sceneTimelines.current.get("complejo")!;
+          const institution = sceneTimelines.current.get("institucion")!;
+          localScenes.push({
+            ...complex, id: "complejo", targets: [
+              { id: "complejo", time: complex.timeline.labels.courts },
+              { id: "complejo-canchas", time: complex.timeline.labels.courts },
+              { id: "complejo-piscina", time: complex.timeline.labels.pool },
+            ],
+          }, {
+            ...institution, id: "institucion", targets: [
+              { id: "institucion", time: institution.timeline.labels["page-history"] + 0.3 },
+              { id: "documentos", time: institution.timeline.labels["page-documents"] + 0.3, from: institution.timeline.labels["page-documents"] },
+            ],
+          });
+          navigationCleanups.push(buildDepthSequence(el, localScenes, renderServices));
+        } else {
+          navigationCleanups.push(registerSectionNavigation("servicios", () => ({
+            start: serviceTimeline.scrollTrigger!.start,
+            end: serviceTimeline.scrollTrigger!.end,
+            target: timelineScrollPosition(serviceTimeline.scrollTrigger!.start, serviceTimeline.scrollTrigger!.end, 0.9, serviceTimeline.duration()),
+          })));
+        }
         return () => {
           navigationCleanups.forEach((cleanup) => cleanup());
+          el.classList.remove(s.cinematic);
           stages.forEach(([stage, track]) => {
             stage.classList.remove(s.enhanced);
             for (const panel of Array.from(track.children)) {
@@ -282,8 +350,10 @@ export default function Recorrido({ children }: { children: ReactNode }) {
     return () => media.revert();
   }, []);
   return (
-    <SectionTransitionContext.Provider value={workshopTimeline}>
-      <div ref={root}>{children}</div>
-    </SectionTransitionContext.Provider>
+    <PageSceneContext.Provider value={sceneTimelines}>
+      <SectionTransitionContext.Provider value={workshopTimeline}>
+        <div ref={root}>{children}</div>
+      </SectionTransitionContext.Provider>
+    </PageSceneContext.Provider>
   );
 }
