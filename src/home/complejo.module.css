@@ -98,7 +98,7 @@
   border-radius: 2rem;
 }
 .controls button[aria-pressed="true"] { background: #bcf0f3; color: #103644; border-color: #bcf0f3; }
-@media (max-width: 799px) {
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
   .section { min-height: 48rem; }
   .copies { bottom: 19%; }
   .copy { max-width: 34rem; }
@@ -144,4 +144,30 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .water { transition: none; }
+}
+
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .section { height: auto; min-height: 0; padding: 2rem 0; }
+  .marker { position: relative; top: auto; }
+  .copies { position: relative; inset: auto; margin: 12rem 5vw 1.5rem; }
+  .copy { max-width: 100%; min-width: 0; }
+  .copy h3 { font-size: clamp(2.3rem, 9vw, 4rem); }
+  .description { font-size: 1rem; }
+  .controls { position: relative; inset: auto; margin: 0 5vw; flex-wrap: wrap; }
+  .controls button { flex: 1; min-height: 2.75rem; padding: 0.7rem; }
+  .water { display: none; }
+}
+
+/* Short landscape phones; keep hover-capable desktop layouts unchanged. */
+@media (max-width: 799px) and (max-height: 600px) and (orientation: landscape), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+
+  .copies { margin: 5.5rem 4vw 0.8rem; }
+  .copy { max-width: 65%; }
+  .copy h3 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
+  .detail { margin-bottom: 0.5rem; font-size: 0.7rem; }
+  .description { font-size: 0.85rem; line-height: 1.45; margin-bottom: 0.8rem; }
+  .section .action { padding: 0.55rem 0.9rem; font-size: 0.8rem; }
+  .controls { margin-inline: 4vw; max-width: 60%; }
+  .controls button { min-height: 2.5rem; padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+  .shade { background: linear-gradient(90deg, #061e2bf2, #061e2bd9 40%, #061e2b40); }
 }

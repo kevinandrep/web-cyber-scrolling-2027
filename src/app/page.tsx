@@ -2,6 +2,7 @@ import Image from "next/image";
 import Footer from "../components/Footer";
 import ServiceIcon from "../components/ServiceIcon";
 import { serviceVisuals } from "../home/service-visuals";
+import { mobileServiceDetails } from "../home/service-mobile-content";
 import type { CSSProperties } from "react";
 import SectionMarker from "../components/SectionMarker";
 import Complejo from "../home/Complejo";
@@ -91,14 +92,14 @@ export default function Home() {
           <section id="servicios" tabIndex={-1} className={r.services}>
             <div data-services-stage className={r.serviceStage}>
               <SectionMarker title="Servicios" subtitle="Contigo en cada etapa" />
-              <div className={r.serviceIntro}>
+              <div className={r.serviceIntro} data-mobile-service-intro>
                 <p>Mucho más que aprender.</p>
                 <span>Herramientas, cuidado y acompañamiento para la vida escolar.</span>
               </div>
               <div className={r.viewport}>
                 <div data-wheel className={r.wheel}>
                   {servicios.map(([nombre, descripcion], index) => (
-                    <article key={nombre} className={r.serviceCard} style={{ "--service-accent": serviceVisuals[index].accent } as CSSProperties}>
+                    <article key={nombre} data-service-card className={r.serviceCard} style={{ "--service-accent": serviceVisuals[index].accent } as CSSProperties}>
                       <div className={r.serviceIcon} data-service-icon aria-hidden="true">
                         <ServiceIcon name={serviceVisuals[index].icon} />
                       </div>
@@ -110,9 +111,22 @@ export default function Home() {
                           sizes="(min-width: 800px) 44vw, 100vw"
                           className={r.servicePhoto}
                         />
-                        <span className={r.serviceLabel}>{serviceVisuals[index].label}</span>
-                        <h3>{nombre}</h3>
-                        <p>{descripcion}</p>
+                        <div className={r.serviceHeading}>
+                          <span className={r.serviceLabel}>{serviceVisuals[index].label}</span>
+                          <h3>{nombre}</h3>
+                          <p className={r.serviceSummary}>{descripcion}</p>
+                        </div>
+                        <div className={r.serviceDetails}>
+                          <p>{mobileServiceDetails[index].description}</p>
+                          <ul>
+                            {mobileServiceDetails[index].features.map((feature) => (
+                              <li key={feature}>
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" /></svg>
+                                <span>{feature}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                         <span className={r.serviceSignature}>La experiencia Cyber</span>
                       </div>
                     </article>

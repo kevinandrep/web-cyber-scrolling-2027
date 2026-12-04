@@ -10,6 +10,9 @@ import { addSectionMarkerMotion } from "../components/section-marker-motion";
 import s from "./recorrido.module.css";
 import { servicePrismPose } from "./service-carousel";
 import { campusDissolve } from "./campus-dissolve";
+import { buildMobileDepth } from "./build-mobile-depth";
+import { assetsReadyEvent, scenesReadyEvent } from "../components/first-visit-loading";
+import { mobileMotionQuery, mobileQuery } from "../lib/responsive-policy";
 
 export default function Recorrido({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -307,8 +310,12 @@ export default function Recorrido({ children }: { children: ReactNode }) {
       },
     );
     media.add(
-      "(max-width: 799px) and (prefers-reduced-motion: no-preference), (max-height: 600px) and (prefers-reduced-motion: no-preference)",
-      () => {
+      {
+        shortDesktop: "(min-width: 800px) and (max-height: 600px) and (prefers-reduced-motion: no-preference)",
+        mobile: mobileQuery,
+      },
+      (context) => {
+        if (!context.conditions?.shortDesktop || context.conditions.mobile) return;
         const stage = el.querySelector<HTMLElement>("[data-services-stage]")!;
         const marker = stage.querySelector("[data-section-marker]");
         if (marker) {
@@ -345,9 +352,24 @@ export default function Recorrido({ children }: { children: ReactNode }) {
         });
       }
     });
+    media.add({
+      mobile: mobileMotionQuery,
+      portrait: "(orientation: portrait)",
+    }, (context) => {
+      if (!context.conditions?.mobile) return;
+      return buildMobileDepth(el, s.mobileDepth, true);
+    });
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
-    return () => media.revert();
+    const refreshAssets = () => ScrollTrigger.refresh();
+    window.addEventListener(assetsReadyEvent, refreshAssets);
+    document.documentElement.dataset.cyberScenes = "ready";
+    window.dispatchEvent(new Event(scenesReadyEvent));
+    return () => {
+      window.removeEventListener(assetsReadyEvent, refreshAssets);
+      delete document.documentElement.dataset.cyberScenes;
+      media.revert();
+    };
   }, []);
   return (
     <PageSceneContext.Provider value={sceneTimelines}>

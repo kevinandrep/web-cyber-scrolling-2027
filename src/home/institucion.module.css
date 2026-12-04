@@ -252,3 +252,40 @@
 }
 .curlPaper { fill: var(--paper); }
 .curlEdge { stroke: var(--line); opacity: 0.65; }
+
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .section { padding: 2rem 0 3rem; }
+  .intro { margin: 2rem 5vw; }
+  .intro p { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+  .list { margin-inline: 5vw; perspective: none; }
+  .item { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2rem 0 3rem; min-height: 0; }
+  .icon { position: relative; top: auto; width: 7rem; padding: 1rem; }
+  .rail::after { display: none; }
+  .content { perspective: none; }
+  .content h3 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: 1.5rem; }
+  .split { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .word { max-width: 100%; overflow-wrap: anywhere; }
+  .illustration { max-width: 28rem; width: 100%; }
+  .item[data-icon-name="hymn"] .illustrationFrame { max-height: 26rem; }
+  .pageFooter .player { flex-wrap: wrap; gap: 0.8rem; }
+  .playerInfo { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .pageFooter audio { flex-basis: 100%; width: 100%; }
+}
+
+/* Short landscape phones; keep hover-capable desktop layouts unchanged. */
+@media (max-width: 799px) and (max-height: 600px) and (orientation: landscape), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+
+  .item { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; }
+  .icon { width: 4.5rem; padding: 0.6rem; }
+  .content h3 { font-size: 1.6rem; margin-bottom: 1rem; }
+  .content h4 { font-size: 1rem; }
+  .content p { font-size: 0.9rem; line-height: 1.65; }
+  .split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.2rem; }
+  .item .illustration { order: 2; }
+  .copyBody { order: 1; }
+  .illustration { position: relative; top: auto; max-width: 23rem; }
+  .item[data-icon-name="hymn"] .illustrationFrame { max-height: 16rem; }
+  .intro p { font-size: 2rem; }
+  .intro > span { font-size: 0.9rem; }
+  .pageFooter .player { padding: 0.6rem 0.8rem; }
+}

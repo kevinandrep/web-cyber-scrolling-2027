@@ -132,7 +132,7 @@
 .controls p { text-align: center; min-width: 9rem; margin: 0; }
 .controls p span { display: block; }
 .hint { font-size: 0.875rem; color: #bfd2d7; margin-top: 0.2rem; }
-@media (max-width: 799px) {
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
   .heading { align-items: flex-start; }
   .intro { max-width: 17rem; }
   .intro p:not(:first-child) { display: none; }
@@ -201,4 +201,45 @@
 
 .enhanced .heading {
   padding-top: 1.5rem;
+}
+
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .section { padding: 2rem 0 3rem; }
+  .markerAnchor { margin-bottom: 2rem; }
+  .heading { flex-direction: column; gap: 1.25rem; padding: 0 5vw; }
+  .heading h2 { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+  .intro { max-width: 36ch; }
+  .intro p:not(:first-child) { display: block; }
+  .intro p:first-child { font-size: 1rem; }
+  .gallery {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 22rem);
+    gap: 1rem;
+    padding: 1.5rem 5vw 2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 5vw;
+  }
+  .card { min-width: 0; scroll-snap-align: start; }
+  .photo { height: 13rem; }
+  .copy { padding: 1.2rem; }
+}
+
+/* Short landscape phones; keep hover-capable desktop layouts unchanged. */
+@media (max-width: 799px) and (max-height: 600px) and (orientation: landscape), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+
+  .heading { flex-direction: row; align-items: center; gap: 1rem; padding-inline: 4vw; }
+  .heading h2 { font-size: 1.8rem; }
+  .eyebrow { font-size: 0.7rem; margin-bottom: 0.35rem; }
+  .intro { max-width: 35ch; font-size: 0.8rem; }
+  .intro p:first-child { font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .gallery { grid-auto-columns: min(43vw, 23rem); padding: 0.9rem 4vw 1rem; }
+  .photo { height: 6.5rem; }
+  .copy { padding: 0.8rem 1rem; }
+  .copy h3 { font-size: 1.5rem; }
+  .copy p { font-size: 0.8rem; line-height: 1.4; min-height: 0; margin-bottom: 0.65rem; }
+  .tag { font-size: 0.7rem; bottom: 0.6rem; left: 0.8rem; }
 }

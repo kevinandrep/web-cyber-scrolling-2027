@@ -1,0 +1,48 @@
+.hint { display: none; }
+
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .hint {
+    position: fixed;
+    top: 50%;
+    right: max(0.45rem, env(safe-area-inset-right));
+    z-index: 25;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    width: 4.5rem;
+    padding: 0.65rem 0.2rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+    border-radius: 1.2rem;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
+    box-shadow: 0 3px 16px #0002;
+    text-shadow: 0 1px 3px var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+    transition: opacity 400ms ease, visibility 400ms ease;
+  }
+  .hint[data-visible="true"] { opacity: 0.78; visibility: visible; }
+  .hint svg { width: 1.65rem; height: 2.5rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hint[data-visible="true"] svg { animation: pulse 1.8s ease-in-out infinite; }
+  .hint span { font-size: 0.6rem; line-height: 1.4; text-align: center; }
+  .hint strong { display: block; font-weight: 600; }
+  .hint[data-direction="up"] .down, .hint[data-direction="down"] .up { visibility: hidden; }
+  :global(body:has(dialog[open])) .hint,
+  :global(body:has(nav[data-open="true"])) .hint,
+  :global(body:has(input:focus, textarea:focus, select:focus, [contenteditable="true"]:focus)) .hint { opacity: 0; visibility: hidden; }
+}
+
+@keyframes pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hint, .hint[data-visible="true"] svg { animation: none; transition: none; }
+}
+
+/* Short landscape phones; keep hover-capable desktop layouts unchanged. */
+@media (max-width: 799px) and (max-height: 600px) and (orientation: landscape), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+
+  .hint { width: 3.7rem; padding-block: 0.4rem; right: max(0.35rem, env(safe-area-inset-right)); }
+  .hint svg { height: 1.8rem; }
+}

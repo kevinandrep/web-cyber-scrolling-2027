@@ -33,7 +33,7 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
     media.add(
       {
         motion:
-          "(min-height: 601px) and (prefers-reduced-motion: no-preference)",
+          "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
         desktop: "(min-width: 800px)",
         cinematic: "(min-width: 1000px) and (min-height: 700px)",
       },

@@ -47,3 +47,21 @@
 .success p { margin: 0; color: var(--ink); font-size: 1.1rem; line-height: 1.65; }
 @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .direct { max-width: 32rem; } .locations > div { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 550px) { .contactOptions, .locations > div { grid-template-columns: 1fr; } }
+
+@media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .section { padding: 3rem 5vw; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .layout > *, .form > * { min-width: 0; }
+  .form, .contactOptions { grid-template-columns: minmax(0, 1fr); }
+  .form :is(input, select, textarea) { font-size: 1rem; }
+  .section .whatsapp { flex-wrap: wrap; }
+  .locations > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Short landscape phones; keep hover-capable desktop layouts unchanged. */
+@media (max-width: 799px) and (max-height: 600px) and (orientation: landscape), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+
+  .section { padding: 2rem 4vw; }
+  .form, .contactOptions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .locations > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -13,6 +13,7 @@ import { hymnAuthor, institutionAssets, institutionHistory, institutionHymn, ins
 import s from "./institucion.module.css";
 import { institutionMaskImage } from "./institucion-visuals";
 import { CurledPage } from "./curled-page";
+import { mobileQuery } from "../lib/responsive-policy";
 
 
 function Palabras({ texto }: { texto: string }) {
@@ -80,10 +81,12 @@ export default function Institucion() {
     const media = gsap.matchMedia();
     media.add({
       motion: "(prefers-reduced-motion: no-preference)",
+      mobile: mobileQuery,
       desktop: "(min-width: 1000px) and (min-height: 700px)",
     }, (context) => {
       if (!context.conditions?.motion) return;
       const pages = Array.from(section.querySelectorAll<HTMLElement>("[data-institution-item]"));
+      if (context.conditions.mobile) return;
       const marker = section.querySelector("[data-section-marker]");
       const curledPages: CurledPage[] = [];
       const curlClasses = { layer: s.curlLayer, paper: s.curlPaper, edge: s.curlEdge };
@@ -195,7 +198,7 @@ export default function Institucion() {
   return (
     <section id="institucion" ref={root} className={s.section} aria-label="Institución">
       <SectionMarker title="Institución" subtitle="Nuestra historia, nuestra identidad" />
-      <header className={s.intro}>
+      <header className={s.intro} data-mobile-institution-intro>
         <p><Palabras texto="Una comunidad con rumbo." /></p>
         <span>Conoce el origen de nuestro nombre, nuestra historia y la voz que nos une.</span>
       </header>
