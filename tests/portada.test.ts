@@ -3,7 +3,6 @@ import { serviceVisuals } from "../src/home/service-visuals.ts";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
-  consultaTexto,
   motivos,
   locales,
   sedes,
@@ -37,13 +36,6 @@ test("el recorrido de servicios contiene seis tarjetas con descripción", () => 
 test("cada taller del recorrido tiene una fotografía local", () => {
   for (const taller of talleres)
     assert.ok(existsSync("public/talleres/" + taller.foto + ".webp"));
-});
-
-test("la consulta descargada conserva la sede y el motivo elegidos", () => {
-  const datos = new FormData();
-  datos.set("motivo", motivos[1]);
-  datos.set("sede", sedes[2]);
-  assert.match(consultaTexto(datos), /motivo: Admisiones\nsede: Santivañez/);
 });
 
 test("el complejo deportivo tiene un motivo independiente de las tres sedes", () => {

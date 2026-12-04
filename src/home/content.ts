@@ -109,9 +109,3 @@ export const motivos = [
   "Piscina",
 ] as const;
 export type Motivo = (typeof motivos)[number];
-export type Sede = (typeof sedes)[number];
-export function consultaTexto(datos: FormData) {
-  return ["nombre", "correo", "motivo", "sede", "mensaje"]
-    .map((campo) => campo + ": " + (datos.get(campo) ?? ""))
-    .join("\n");
-}

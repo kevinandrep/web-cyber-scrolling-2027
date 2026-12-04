@@ -78,7 +78,7 @@ export default function Home() {
                       <p className={r.campusLevel} data-page-text><Letras texto={"Educación " + local.nivel.toLowerCase()} /></p>
                       <h3 data-page-text><Letras texto={"Local " + local.nombre} /></h3>
                       <p className={r.campusDescription} data-page-text><Letras texto={local.descripcion} /></p>
-                      <Consultar className={r.campusAction} sede={local.nombre} motivo="Admisiones">
+                      <Consultar className={r.campusAction} motivo="Admisiones">
                         Consultar por esta sede
                       </Consultar>
                     </div>
