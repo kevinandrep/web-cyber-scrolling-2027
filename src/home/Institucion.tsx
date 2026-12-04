@@ -12,6 +12,7 @@ import { addSectionMarkerMotion } from "../components/section-marker-motion";
 import { hymnAuthor, institutionAssets, institutionHistory, institutionHymn, institutionIllustrations } from "./institucion-content";
 import s from "./institucion.module.css";
 import { institutionMaskImage } from "./institucion-visuals";
+import { CurledPage } from "./curled-page";
 
 
 function Palabras({ texto }: { texto: string }) {
@@ -84,6 +85,8 @@ export default function Institucion() {
       if (!context.conditions?.motion) return;
       const pages = Array.from(section.querySelectorAll<HTMLElement>("[data-institution-item]"));
       const marker = section.querySelector("[data-section-marker]");
+      const curledPages: CurledPage[] = [];
+      const curlClasses = { layer: s.curlLayer, paper: s.curlPaper, edge: s.curlEdge };
       function decoratePage(page: HTMLElement, timeline: gsap.core.Timeline, at: number, duration: number) {
         const paths = Array.from(page.querySelectorAll<SVGPathElement>("[data-icon-stroke]"));
         paths.forEach((path) => {
@@ -128,8 +131,8 @@ export default function Institucion() {
           const overflow = () => Math.max(0, copy.scrollHeight - viewport.clientHeight);
           const readingTime = 1.8 + overflow() / innerHeight * 3;
           timeline.fromTo(page,
-            { autoAlpha: 0, rotationY: index === 0 ? 0 : 10 },
-            { autoAlpha: 1, rotationY: 0, duration: 0.65 }, cursor,
+            { autoAlpha: 0 },
+            { autoAlpha: 1, duration: index === 0 ? 0.65 : 0.18 }, index === 0 ? cursor : cursor - 0.55,
           );
           timeline.addLabel("page-" + page.dataset.iconName, cursor + 0.8);
           decoratePage(page, timeline, cursor + 0.2, readingTime);
@@ -137,7 +140,10 @@ export default function Institucion() {
           timeline.fromTo(copy, { y: 0 }, { y: () => -overflow(), duration: readingTime }, cursor + 0.8);
           const turnAt = cursor + readingTime + 1.1;
           if (index < pages.length - 1) {
-            timeline.to(page, { rotationY: -105, autoAlpha: 0, "--page-shade": 0.55, duration: 1.15 }, turnAt);
+            const curl = new CurledPage(page, curlClasses);
+            curledPages.push(curl);
+            const turn = { progress: 0 };
+            timeline.to(turn, { progress: 1, duration: 1.35, onUpdate: () => curl.render(turn.progress) }, turnAt);
           }
           cursor = turnAt + 0.55;
         });
@@ -155,6 +161,7 @@ export default function Institucion() {
         }));
         if (!inSequence) ScrollTrigger.refresh();
         return () => {
+          curledPages.forEach((page) => page.destroy());
           section.classList.remove(s.book);
           if (sequence?.current.get("institucion")?.timeline === timeline) sequence.current.delete("institucion");
           unregisterInstitution();
@@ -167,16 +174,20 @@ export default function Institucion() {
           scrollTrigger: { trigger: page, start: "top 90%", end: "bottom 12%", scrub: 1.5 },
         });
         timeline.fromTo(page.querySelector("[data-institution-scene]"),
-          { rotationY: 18, autoAlpha: 0.15, transformOrigin: "0% 50%" },
+          { rotationY: 6, autoAlpha: 0.15, transformOrigin: "0% 50%" },
           { rotationY: 0, autoAlpha: 1, duration: 0.8 }, 0,
         );
         decoratePage(page, timeline, 0.1, 2.5);
-        timeline.to(page.querySelector("[data-institution-body]"), { rotationY: -25, autoAlpha: 0, duration: 0.7, transformOrigin: "0% 50%" }, 3.2);
+        const curl = new CurledPage(page.querySelector<HTMLElement>("[data-institution-body]")!, curlClasses);
+        curledPages.push(curl);
+        const turn = { progress: 0 };
+        timeline.to(turn, { progress: 1, duration: 0.9, onUpdate: () => curl.render(turn.progress) }, 3.2);
       }
       if (marker) {
         const timeline = gsap.timeline({ scrollTrigger: { trigger: section, start: "top 75%", end: "bottom 15%", scrub: 1.5 } });
         addSectionMarkerMotion(timeline, marker, 8);
       }
+      return () => curledPages.forEach((page) => page.destroy());
     });
     return () => media.revert();
   }, [sequence]);

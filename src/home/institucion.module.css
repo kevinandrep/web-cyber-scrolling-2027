@@ -114,6 +114,7 @@
 }
 
 .scene, .body { transform-origin: 50% 30%; }
+.scene { position: relative; }
 .word { display: inline-block; }
 .split {
   display: grid;
@@ -186,8 +187,7 @@
   position: absolute;
   inset: 14rem 6vw 2rem;
   margin: 0;
-  perspective: 2000px;
-  perspective-origin: 45% 50%;
+  perspective: none;
 }
 .book .item {
   position: absolute;
@@ -202,15 +202,6 @@
   backface-visibility: hidden;
   box-shadow: 0 10px 35px #102c3720;
   transform-origin: 0% 50%;
-}
-.book .item::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #05131d80, #05131d08 85%);
-  opacity: var(--page-shade, 0);
-  pointer-events: none;
 }
 .book .rail::after { display: none; }
 .book .icon { position: relative; top: 1rem; }
@@ -252,3 +243,12 @@
 
 .content { perspective: 1600px; }
 .book .content { perspective: none; }
+
+/* A single live page and a small SVG fold avoid duplicated text and 3D strip seams. */
+.curlLayer {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+.curlPaper { fill: var(--paper); }
+.curlEdge { stroke: var(--line); opacity: 0.65; }
