@@ -1,0 +1,15 @@
+{
+  "mode": "built-in image_gen",
+  "reference": "public/robot/sprites/idle.png",
+  "generation": "Use case: stylized-concept. Asset type: production 2D game sprite atlas, genuine transparent RGBA background. Input image 1 is CHARACTER AND ART STYLE REFERENCE ONLY: match this exact Cyber mascot, white rounded shell, black face visor, turquoise ear pods and joints, multicolor Cyber chest wordmark, thick charcoal outlines, cel shaded illustrated game art. Create NEW animation atlas with EIGHT sequential frames for JETPACK FLIGHT. Exact canvas 1536x1024, four columns and two rows, each cell384x512, no gaps, no grid lines, no labels. Same character scale, consistent registration, whole body entirely inside each cell. Robot faces three-quarter right with a clearly visible compact twin-nozzle white/teal backpack jetpack on its back, legs slightly bent dangling, arms balancing. Eight frames form a seamless hovering-flight loop: body and limbs subtly counterbalance, cyan/teal rocket exhaust plumes visibly flicker and vary length across frames. Jetpack is physically attached, visible to the left of torso behind shoulder. Head size about110 pixels, character from head to boots approx400pixels high, boots baseline y450 local cell, reserve below for flames. No laptop, no terrain, no shadows on a background, no motion blur, no duplicate limbs, no gray background. Clean truly transparent empty space. All eight cells are same robot in different actual flight poses.",
+  "transparencyCorrection": "Precise-object-edit / background-extraction: Preserve all eight Cyber robot jetpack poses, jetpack cyan flames, illustration and 4x2 sprite layout EXACTLY. Remove ALL background haze including all pale gray and blue rectangular matte, shadows and smoky washes between and behind the characters. Deliver actual transparent RGBA with alpha EXACTLY ZERO throughout all empty background, not a low-opacity gray matte. No opaque or translucent background of any kind. Preserve full robot shapes and luminous cyan exhaust flames. Exact1536x1024 canvas fourcolumns tworows eachcell384x512, no grid no labels.",
+  "layout": {
+    "width": 1536,
+    "height": 1024,
+    "columns": 4,
+    "rows": 2,
+    "cellWidth": 384,
+    "cellHeight": 512,
+    "baseline": 486
+  }
+}
