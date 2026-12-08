@@ -2,17 +2,25 @@ import gsap from "gsap";
 import type { PageScene } from "../components/page-scene-context";
 import { registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
 import { activeDepthScene, depthTransitionDuration, planDepthSequence } from "./depth-sequence";
+import { createSceneActivity } from "./scene-activity";
 
 type SceneTarget = { id: string; time: number; from?: number; to?: number; activeId?: string };
 export type DepthScene = PageScene & { id: string; targets: SceneTarget[] };
 
 export function buildDepthSequence(root: HTMLElement, scenes: DepthScene[], onRefresh: () => void) {
   const plan = planDepthSequence(scenes.map(({ timeline }) => timeline.duration()));
+  const activity = createSceneActivity(scenes.map(({ element }, index) => {
+    const enter = index === 0 ? 0 : plan[index - 1].transition;
+    const exit = index === scenes.length - 1 ? Infinity : plan[index].transition;
+    return { element, enter, ready: index === 0 ? 0 : enter + depthTransitionDuration, exit, leave: exit + depthTransitionDuration };
+  }));
+  activity.update(0);
   let length = 1;
   let active = -1;
   const master = gsap.timeline({
     defaults: { ease: "none" },
     onUpdate: function () {
+      activity.update(this.time());
       const current = activeDepthScene(this.time(), plan);
       if (current === active) return;
       active = current;
@@ -60,6 +68,7 @@ export function buildDepthSequence(root: HTMLElement, scenes: DepthScene[], onRe
     }),
   ));
   return () => {
+    activity.destroy();
     cleanups.forEach((cleanup) => cleanup());
     scenes.forEach(({ element }) => { element.inert = false; element.removeAttribute("aria-hidden"); });
   };

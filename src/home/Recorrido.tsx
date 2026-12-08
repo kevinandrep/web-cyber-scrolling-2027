@@ -9,7 +9,8 @@ import { SectionTransitionContext } from "../components/section-transition-conte
 import { addSectionMarkerMotion } from "../components/section-marker-motion";
 import s from "./recorrido.module.css";
 import { servicePrismPose } from "./service-carousel";
-import { campusDissolve } from "./campus-dissolve";
+import { addCampusDissolveTransition, campusDissolve } from "./campus-dissolve";
+import { monitorScrollPerformance } from "./motion-performance";
 import { buildMobileDepth } from "./build-mobile-depth";
 import { assetsReadyEvent, scenesReadyEvent } from "../components/first-visit-loading";
 import { mobileMotionQuery, mobileQuery } from "../lib/responsive-policy";
@@ -23,6 +24,11 @@ export default function Recorrido({ children }: { children: ReactNode }) {
     if (!el) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
+    let performanceMonitor: ReturnType<typeof monitorScrollPerformance> | undefined;
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      performanceMonitor = monitorScrollPerformance(el);
+      return () => { performanceMonitor?.destroy(); performanceMonitor = undefined; };
+    });
     media.add(
       {
         desktop: "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
@@ -93,6 +99,7 @@ export default function Recorrido({ children }: { children: ReactNode }) {
           if (isCampus) {
             gsap.set(panels.slice(1), {
               clipPath: campusDissolve(0),
+              autoAlpha: 0,
             });
           }
           // Text and page movement share one scrubbed timeline, avoiding drift.
@@ -115,16 +122,8 @@ export default function Recorrido({ children }: { children: ReactNode }) {
             const position = index * (isCampus ? 2.2 : 1.6) + (marker ? 0.45 : 0);
             if (index > 0) {
               if (isCampus) {
-                const dissolve = { progress: 0 };
-                const incoming = panel as HTMLElement;
-                pages.to(dissolve, {
-                    progress: 1,
-                    duration: 1.35,
-                    ease: "none",
-                    onUpdate: () => {
-                      incoming.style.clipPath = campusDissolve(dissolve.progress);
-                    },
-                  }, position - 1.35);
+                addCampusDissolveTransition(pages, panel as HTMLElement, panels[index - 1] as HTMLElement,
+                  position - 1.35, 1.35, () => performanceMonitor?.quality() ?? "balanced");
               } else {
                 pages.to(track, {
                   x: () => -index * stage.clientWidth,

@@ -12,7 +12,7 @@ export default function HeroVideo() {
 
   useEffect(() => {
     const element = video.current;
-    const hero = element?.closest("[data-hero]");
+    const hero = element?.closest<HTMLElement>("[data-hero]");
     if (!element || !hero) return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
@@ -20,10 +20,11 @@ export default function HeroVideo() {
     function synchronize() {
       if (!element) return;
       const allowed = manualPause.current === false || (manualPause.current === null && !motion.matches);
-      if (visible && getComputedStyle(hero!).visibility !== "hidden" && !document.hidden && allowed) {
+      const phase = hero!.getAttribute("data-scene-phase");
+      if (visible && hero!.style.visibility !== "hidden" && (!phase || phase === "reading") && !document.hidden && allowed) {
         if (!element.paused) return;
         void element.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
-      } else {
+      } else if (!element.paused) {
         element.pause();
       }
     }
@@ -33,7 +34,7 @@ export default function HeroVideo() {
     }, { threshold: 0.05 });
     observer.observe(hero);
     const visibility = new MutationObserver(synchronize);
-    visibility.observe(hero, { attributes: true, attributeFilter: ["style"] });
+    visibility.observe(hero, { attributes: true, attributeFilter: ["style", "data-scene-phase"] });
     motion.addEventListener("change", synchronize);
     document.addEventListener("visibilitychange", synchronize);
     return () => {

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import ts from "typescript";
 import * as planning from "../src/home/mobile-depth-plan.ts";
+import * as activity from "../src/home/scene-activity.ts";
 
 test("el recorrido móvil mezcla escenas en profundidad y reserva scroll para leer artículos largos", () => {
   const plan = planning.planMobileDepth([640, 1200, 640, 2600], 640);
@@ -43,6 +44,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     setAttribute(key: string, value: string) { this.attributes.set(key, value); }
     removeAttribute(key: string) { this.attributes.delete(key); }
     hasAttribute(key: string) { return this.attributes.has(key); }
+    getAttribute(key: string) { return this.attributes.get(key) ?? null; }
   }
   const hero = new Element();
   const campus = new Element();
@@ -93,7 +95,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   new Function("require", "exports", "window", "document", code)(
-    (name: string) => name === "gsap" ? adapter : name.includes("mobile-depth-plan") ? planning : {
+    (name: string) => name === "gsap" ? adapter : name.includes("mobile-depth-plan") ? planning : name.includes("scene-activity") ? activity : {
       registerSectionNavigation: (id: string, resolve: () => { target: number }) => {
         registrations.set(id, resolve); return () => { registrations.delete(id); };
       },

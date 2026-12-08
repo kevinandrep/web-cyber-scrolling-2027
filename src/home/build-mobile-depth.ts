@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { registerSectionNavigation, timelineScrollPosition } from "../lib/section-navigation";
 import { mobileDepthTransition, planMobileDepth } from "./mobile-depth-plan";
+import { createSceneActivity } from "./scene-activity";
 
 type MobileScene = { element: HTMLElement; group: string; id?: string };
 
@@ -30,10 +31,16 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
   measureFadeEdge();
   const viewport = () => root.clientHeight;
   const plan = planMobileDepth(scenes.map(({ element }) => element.scrollHeight), viewport());
+  const activity = createSceneActivity(scenes.map(({ element }, index) => {
+    const exit = index === scenes.length - 1 ? Infinity : plan[index].exitAt;
+    return { element, enter: plan[index].start, ready: plan[index].readAt, exit, leave: exit + mobileDepthTransition };
+  }));
+  activity.update(0);
   let active = -1;
   const timeline = gsap.timeline({
     defaults: { ease: "none" },
     onUpdate() {
+      activity.update(timeline.time());
       const next = Math.max(0, plan.findLastIndex((step) => timeline.time() >= step.readAt - mobileDepthTransition * 0.5));
       if (next === active) return;
       active = next;
@@ -120,6 +127,7 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
   // Give the last marker time to depart while leaving the last article readable.
   timeline.to({}, { duration: 0.5 });
   return () => {
+    activity.destroy();
     cleanups.forEach((cleanup) => cleanup());
     scenes.forEach(({ element }) => {
       element.inert = false;
