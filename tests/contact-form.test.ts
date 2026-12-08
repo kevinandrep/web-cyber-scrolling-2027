@@ -28,6 +28,7 @@ function formHarness(sender?: validation.SendInquiry) {
     if (name === "./footer-content") return directContact;
     if (name === "./complejo-content") return complex;
     if (name === "./contact-content") return contactContent;
+    if (name === "./send-contact-inquiry") return { sendContactInquiry: async () => ({ sent: false, message: "El envío está temporalmente fuera de servicio." }) };
     if (name === "../components/Modal") return { default: () => null };
     if (name.endsWith(".css")) return { default: {} };
     throw new Error("Unexpected dependency: " + name);
@@ -56,10 +57,10 @@ function formHarness(sender?: validation.SendInquiry) {
 }
 const values = { nombre: " Ana ", correo: "ana@example.com", telefono: "", motivo: "Admisiones", mensaje: "Quiero consultar sobre las admisiones." };
 
-test("Enviar valida el formulario y conserva los datos sin fingir éxito cuando el envío todavía no está habilitado", async () => {
+test("Enviar conserva los datos y no muestra éxito si el servidor todavía no tiene configuración", async () => {
   const form = formHarness();
   await form.submit(values);
-  assert.match(String(form.state[1]), /disponible pronto/);
+  assert.match(String(form.state[1]), /temporalmente fuera de servicio/);
   assert.equal(form.state[3], false);
   assert.equal(form.resets(), 0);
 });

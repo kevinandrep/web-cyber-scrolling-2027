@@ -18,7 +18,7 @@ export function createContactSchema<const Reasons extends readonly [string, ...s
 
 export type ContactInquiry = { nombre: string; correo: string; telefono: string; motivo: string; mensaje: string };
 export type ContactErrors = Partial<Record<keyof ContactInquiry | "contacto", string>>;
-export type SendInquiry = (inquiry: ContactInquiry) => Promise<{ sent: boolean }>;
+export type SendInquiry = (inquiry: ContactInquiry, website?: string) => Promise<{ sent: boolean; message?: string }>;
 
 export function contactErrors(issues: readonly { path: readonly PropertyKey[]; message: string }[]): ContactErrors {
   const errors: ContactErrors = {};

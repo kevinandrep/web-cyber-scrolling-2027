@@ -8,6 +8,7 @@ import { contactLocations, contactSuccess } from "./contact-content";
 import { contactErrors, createContactSchema, type ContactErrors, type SendInquiry } from "./contact-schema";
 import Modal from "../components/Modal";
 import s from "./contacto.module.css";
+import { sendContactInquiry } from "./send-contact-inquiry";
 
 type Consulta = { motivo: Motivo };
 const Contexto = createContext({
@@ -26,7 +27,7 @@ export function Consultar({ children, motivo, className, current }: Consulta & {
   return <a href="#contacto" className={className} aria-current={current ? "location" : undefined} onClick={() => elegir({ motivo })}>{children}</a>;
 }
 
-export function Contacto({ sendInquiry }: { sendInquiry?: SendInquiry } = {}) {
+export function Contacto({ sendInquiry = sendContactInquiry }: { sendInquiry?: SendInquiry } = {}) {
   const { seleccion, elegir } = useContext(Contexto);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState("");
@@ -54,15 +55,14 @@ export function Contacto({ sendInquiry }: { sendInquiry?: SendInquiry } = {}) {
       form.querySelector<HTMLElement>(`[name="${name}"]`)?.focus();
       return;
     }
-    if (!sendInquiry) {
-      setStatus("El envío desde este formulario estará disponible pronto. Por ahora, puedes contactarnos por WhatsApp, teléfono o correo.");
-      return;
-    }
     busy.current = true;
     setSending(true);
     try {
-      const response = await sendInquiry(result.data);
-      if (!response.sent) throw new Error("Inquiry not sent");
+      const response = await sendInquiry(result.data, String(new FormData(form).get("website") ?? ""));
+      if (!response.sent) {
+        setStatus(response.message || "No se pudo enviar tu consulta. Inténtalo de nuevo o contáctanos directamente.");
+        return;
+      }
       setSent(true);
       form.reset();
       elegir({ motivo: "Consulta general" });
@@ -95,6 +95,7 @@ export function Contacto({ sendInquiry }: { sendInquiry?: SendInquiry } = {}) {
           </div>
         </div>
         <form className={s.form} onSubmit={submit} noValidate aria-busy={sending} onChange={(event) => { if (attempted.current) validate(event.currentTarget); if (status) setStatus(""); }}>
+          <div className={s.botField} aria-hidden="true"><label htmlFor="consulta-website">Sitio web<input id="consulta-website" name="website" type="text" autoComplete="off" tabIndex={-1} /></label></div>
           <label className={s.wide} htmlFor="consulta-nombre">Tu nombre <span aria-hidden="true">*</span>
             <input id="consulta-nombre" name="nombre" autoComplete="name" maxLength={100} required aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? "error-nombre" : undefined} />
             {errors.nombre && <span id="error-nombre" className={s.error}>{errors.nombre}</span>}
@@ -125,7 +126,6 @@ export function Contacto({ sendInquiry }: { sendInquiry?: SendInquiry } = {}) {
             {errors.mensaje ? <span id="error-mensaje" className={s.error}>{errors.mensaje}</span> : <span id="message-help" className={s.help}>Entre 10 y 3000 caracteres.</span>}
           </label>
           <button className={s.submit} type="submit" disabled={sending}>{sending ? "Enviando…" : "Enviar"}<span aria-hidden="true">↗</span></button>
-          {!sendInquiry && <p className={s.notice}>Por ahora, contáctanos directamente por WhatsApp, teléfono o correo.</p>}
           <output className={s.status} aria-live="polite">{status}</output>
         </form>
       </div>

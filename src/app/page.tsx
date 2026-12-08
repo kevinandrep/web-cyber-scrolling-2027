@@ -46,42 +46,61 @@ export default function Home() {
         <Recorrido>
           <section id="inicio" className={r.hero} data-hero>
             <HeroVideo />
-            <div className={r.curtain} data-curtain aria-hidden="true" />
             <div className={r.shade} />
             <div className={r.title} data-title>
               <p>Corporación Educativa Cyber</p>
               <h1>
-                Encuentra
+                Formamos
                 <br />
-                tu <em>sede.</em>
+                con <em>amor.</em>
               </h1>
             </div>
             <p className={r.finale} data-final aria-hidden="true">
-              La vida
+              Lideres
               <br />
-              en <em>Cyber.</em>
+              para el <em>Éxito.</em>
             </p>
             <a className={r.heroAction} href="#sedes">
               Ver las tres sedes
             </a>
           </section>
           <section className={r.campusSection} id="sedes" tabIndex={-1}>
-            <a className={s.skip} href="#talleres">Saltar el recorrido de sedes</a>
+            <a className={s.skip} href="#talleres">
+              Saltar el recorrido de sedes
+            </a>
             <div data-campus-stage className={r.campusStage}>
-              <SectionMarker title="Nuestras sedes" subtitle="Tres locales para crecer" />
+              <SectionMarker
+                title="Nuestras sedes"
+                subtitle="Tres locales para crecer"
+              />
               <div data-campus-track className={r.campusTrack}>
                 {locales.map((local) => (
-                  <article key={local.nombre} data-campus data-robot-context={local.nivel.toLowerCase()} className={r.campusPage}>
+                  <article
+                    key={local.nombre}
+                    data-campus
+                    data-robot-context={local.nivel.toLowerCase()}
+                    className={r.campusPage}
+                  >
                     <div className={r.campusPhoto}>
-                      <Image src={local.imagen} alt={"Fachada del local " + local.nombre} fill sizes="100vw" />
+                      <Image
+                        src={local.imagen}
+                        alt={"Fachada del local " + local.nombre}
+                        fill
+                        sizes="100vw"
+                      />
                     </div>
                     <div className={r.campusCopy}>
-                      <p className={r.campusLevel} data-page-text><Letras texto={"Educación " + local.nivel.toLowerCase()} /></p>
-                      <h3 data-page-text><Letras texto={"Local " + local.nombre} /></h3>
-                      <p className={r.campusDescription} data-page-text><Letras texto={local.descripcion} /></p>
-                      <Consultar className={r.campusAction} motivo="Admisiones">
-                        Consultar por esta sede
-                      </Consultar>
+                      <p className={r.campusLevel} data-page-text>
+                        <Letras
+                          texto={"Educación " + local.nivel.toLowerCase()}
+                        />
+                      </p>
+                      <h3 data-page-text>
+                        <Letras texto={"Local " + local.nombre} />
+                      </h3>
+                      <p className={r.campusDescription} data-page-text>
+                        <Letras texto={local.descripcion} />
+                      </p>
                     </div>
                   </article>
                 ))}
@@ -91,16 +110,34 @@ export default function Home() {
           </section>
           <section id="servicios" tabIndex={-1} className={r.services}>
             <div data-services-stage className={r.serviceStage}>
-              <SectionMarker title="Servicios" subtitle="Contigo en cada etapa" />
+              <SectionMarker
+                title="Servicios"
+                subtitle="Contigo en cada etapa"
+              />
               <div className={r.serviceIntro} data-mobile-service-intro>
                 <p>Mucho más que aprender.</p>
-                <span>Herramientas, cuidado y acompañamiento para la vida escolar.</span>
+                <span>
+                  Herramientas, cuidado y acompañamiento para la vida escolar.
+                </span>
               </div>
               <div className={r.viewport}>
                 <div data-wheel className={r.wheel}>
                   {servicios.map(([nombre, descripcion], index) => (
-                    <article key={nombre} data-service-card className={r.serviceCard} style={{ "--service-accent": serviceVisuals[index].accent } as CSSProperties}>
-                      <div className={r.serviceIcon} data-service-icon aria-hidden="true">
+                    <article
+                      key={nombre}
+                      data-service-card
+                      className={r.serviceCard}
+                      style={
+                        {
+                          "--service-accent": serviceVisuals[index].accent,
+                        } as CSSProperties
+                      }
+                    >
+                      <div
+                        className={r.serviceIcon}
+                        data-service-icon
+                        aria-hidden="true"
+                      >
                         <ServiceIcon name={serviceVisuals[index].icon} />
                       </div>
                       <div className={r.serviceFace}>
@@ -112,29 +149,52 @@ export default function Home() {
                           className={r.servicePhoto}
                         />
                         <div className={r.serviceHeading}>
-                          <span className={r.serviceLabel}>{serviceVisuals[index].label}</span>
+                          <span className={r.serviceLabel}>
+                            {serviceVisuals[index].label}
+                          </span>
                           <h3>{nombre}</h3>
                           <p className={r.serviceSummary}>{descripcion}</p>
                         </div>
                         <div className={r.serviceDetails}>
                           <p>{mobileServiceDetails[index].description}</p>
                           <ul>
-                            {mobileServiceDetails[index].features.map((feature) => (
-                              <li key={feature}>
-                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" /></svg>
-                                <span>{feature}</span>
-                              </li>
-                            ))}
+                            {mobileServiceDetails[index].features.map(
+                              (feature) => (
+                                <li key={feature}>
+                                  <svg
+                                    viewBox="0 0 20 20"
+                                    fill="none"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="m4 10 4 4 8-8" />
+                                  </svg>
+                                  <span>{feature}</span>
+                                </li>
+                              ),
+                            )}
                           </ul>
                         </div>
-                        <span className={r.serviceSignature}>La experiencia Cyber</span>
+                        <span className={r.serviceSignature}>
+                          La experiencia Cyber
+                        </span>
                       </div>
                     </article>
                   ))}
                 </div>
-                <div className={r.serviceIconRail} data-service-icon-rail aria-hidden="true">
+                <div
+                  className={r.serviceIconRail}
+                  data-service-icon-rail
+                  aria-hidden="true"
+                >
                   {serviceVisuals.map((visual) => (
-                    <div key={visual.icon} className={r.serviceIcon} data-service-peek style={{ "--service-accent": visual.accent } as CSSProperties}>
+                    <div
+                      key={visual.icon}
+                      className={r.serviceIcon}
+                      data-service-peek
+                      style={
+                        { "--service-accent": visual.accent } as CSSProperties
+                      }
+                    >
                       <ServiceIcon name={visual.icon} />
                     </div>
                   ))}

@@ -3,16 +3,16 @@ import assert from "node:assert/strict";
 import { robotMessages, speechSection } from "../src/companion/messages.ts";
 import { bubblePosition, dominantSpeechContext, SpeechSchedule } from "../src/companion/speech.ts";
 
-test("los mensajes esperan, duran poco y tienen pausas amplias sin repetir la frase anterior", () => {
+test("el primer mensaje espera entre cinco y diez segundos, dura siete segundos y no repite la frase anterior", () => {
   const speech = new SpeechSchedule(robotMessages, () => 0.5);
   assert.equal(speech.update(0, "inicio"), null);
-  assert.equal(speech.update(16, "inicio"), null);
-  const first = speech.update(18, "inicio");
+  assert.equal(speech.update(7.49, "inicio"), null);
+  const first = speech.update(7.5, "inicio");
   assert.ok(robotMessages.inicio.includes(first as typeof robotMessages.inicio[number]));
-  assert.equal(speech.update(22, "inicio"), first);
-  assert.equal(speech.update(24, "inicio"), null);
+  assert.equal(speech.update(14.49, "inicio"), first);
+  assert.equal(speech.update(14.5, "inicio"), null);
   assert.equal(speech.update(40, "inicio"), null);
-  const second = speech.update(57, "inicio");
+  const second = speech.update(45.5, "inicio");
   assert.ok(second);
   assert.notEqual(second, first);
 });
@@ -33,9 +33,29 @@ test("el control manual oculta el texto inmediatamente y retrasa los siguientes 
   assert.ok(speech.update(18, "servicios"));
   speech.interrupt(19);
   assert.equal(speech.update(19, "servicios"), null);
+  assert.equal(speech.update(27.49, "servicios"), null);
+  assert.ok(speech.update(27.5, "servicios"));
   assert.equal(speech.update(80, "servicios", false, true), null);
-  assert.equal(speech.update(90, "servicios"), null);
-  assert.ok(speech.update(105, "servicios"));
+  assert.equal(speech.update(88.49, "servicios"), null);
+  assert.ok(speech.update(88.5, "servicios"));
+});
+
+test("los nuevos rangos respetan sus extremos y la duración visible es fija para cualquier aleatoriedad", () => {
+  for (const random of [0, 0.5, 0.999999]) {
+    const speech = new SpeechSchedule(robotMessages, () => random);
+    speech.update(0, "inicio");
+    const firstAt = 5 + random * 5;
+    assert.equal(speech.update(firstAt - 0.001, "inicio"), null);
+    const first = speech.update(firstAt, "inicio");
+    assert.ok(first);
+    assert.equal(speech.update(firstAt + 6.999, "inicio"), first);
+    assert.equal(speech.update(firstAt + 7, "inicio"), null);
+    const manualAt = firstAt + 8;
+    speech.interrupt(manualAt);
+    const resumeAt = manualAt + 6 + random * 5;
+    assert.equal(speech.update(resumeAt - 0.001, "inicio"), null);
+    assert.ok(speech.update(resumeAt, "inicio"));
+  }
 });
 
 test("las escenas ocultas o ausentes no hablan y los mensajes de vuelo se retiran al aterrizar", () => {

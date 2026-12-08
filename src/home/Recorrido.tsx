@@ -59,12 +59,6 @@ export default function Recorrido({ children }: { children: ReactNode }) {
             0.12,
           )
           .fromTo(
-            select("[data-curtain]"),
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7 },
-            0.35,
-          )
-          .fromTo(
             select("[data-final]"),
             { y: 100, opacity: 0 },
             { y: 0, opacity: 1, duration: 0.45 },
