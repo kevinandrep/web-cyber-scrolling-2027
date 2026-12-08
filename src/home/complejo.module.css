@@ -171,3 +171,15 @@
   .controls button { min-height: 2.5rem; padding: 0.5rem 0.75rem; font-size: 0.8rem; }
   .shade { background: linear-gradient(90deg, #061e2bf2, #061e2bd9 40%, #061e2b40); }
 }
+
+/* Compact desktop viewports retain the same depth sequence. */
+@media (min-width: 1000px) and (min-height: 500px) and (max-height: 699px) {
+
+  .animated .marker { top: 6.5rem; }
+  .animated .copies { bottom: 16%; }
+  .animated .copy { max-width: 37rem; }
+  .animated .copy h3 { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .animated .description { font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.9rem; }
+  .animated .detail { font-size: 0.75rem; margin-bottom: 0.65rem; }
+  .animated .action { font-size: 0.85rem; padding: 0.6rem 1rem; }
+}

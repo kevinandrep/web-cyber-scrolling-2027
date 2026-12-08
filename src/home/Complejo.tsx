@@ -12,7 +12,7 @@ import ComplexVisitModal from "./ComplexVisitModal";
 import { complexScenes } from "./complejo-content";
 import { complexParticles, complexTravelDirection } from "./complejo-particles";
 import s from "./complejo.module.css";
-import { mobileQuery } from "../lib/responsive-policy";
+import { cinematicQuery, desktopSceneQuery, mobileQuery } from "../lib/responsive-policy";
 
 export default function Complejo() {
   const sequence = useContext(PageSceneContext);
@@ -30,8 +30,8 @@ export default function Complejo() {
     media.add({
       motion: "(prefers-reduced-motion: no-preference)",
       mobile: mobileQuery,
-      desktop: "(min-width: 800px) and (min-height: 601px)",
-      cinematic: "(min-width: 1000px) and (min-height: 700px)",
+      desktop: desktopSceneQuery,
+      cinematic: cinematicQuery,
     }, (context) => {
       if (!context.conditions?.motion || context.conditions.mobile) return;
       const inSequence = Boolean(sequence && context.conditions.cinematic);

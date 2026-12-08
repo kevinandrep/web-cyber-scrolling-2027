@@ -13,7 +13,7 @@ import { hymnAuthor, institutionAssets, institutionHistory, institutionHymn, ins
 import s from "./institucion.module.css";
 import { institutionMaskImage } from "./institucion-visuals";
 import { CurledPage } from "./curled-page";
-import { mobileQuery } from "../lib/responsive-policy";
+import { cinematicQuery, mobileQuery } from "../lib/responsive-policy";
 
 
 function Palabras({ texto }: { texto: string }) {
@@ -82,7 +82,7 @@ export default function Institucion() {
     media.add({
       motion: "(prefers-reduced-motion: no-preference)",
       mobile: mobileQuery,
-      desktop: "(min-width: 1000px) and (min-height: 700px)",
+      desktop: cinematicQuery,
     }, (context) => {
       if (!context.conditions?.motion) return;
       const pages = Array.from(section.querySelectorAll<HTMLElement>("[data-institution-item]"));

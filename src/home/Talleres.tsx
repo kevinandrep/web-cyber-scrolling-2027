@@ -18,6 +18,7 @@ import { talleres } from "./content";
 import { Consultar } from "./Contacto";
 import { workshopDistance, workshopIndex } from "./workshop-carousel";
 import s from "./talleres.module.css";
+import { cinematicQuery, desktopMotionQuery, mobileQuery } from "../lib/responsive-policy";
 
 export default function Talleres({ embedded = false }: { embedded?: boolean }) {
   const transition = useContext(SectionTransitionContext);
@@ -32,13 +33,13 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
     const media = gsap.matchMedia();
     media.add(
       {
-        motion:
-          "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
+        motion: desktopMotionQuery,
         desktop: "(min-width: 800px)",
-        cinematic: "(min-width: 1000px) and (min-height: 700px)",
+        cinematic: cinematicQuery,
+        mobile: mobileQuery,
       },
       (context) => {
-        if (!context.conditions?.motion) return;
+        if (!context.conditions?.motion || context.conditions.mobile) return;
         const inStage = embedded && Boolean(context.conditions.desktop);
         if (inStage) section.classList.add(s.layered);
         const viewport = section.querySelector<HTMLElement>("[data-gallery]")!;

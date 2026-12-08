@@ -243,3 +243,27 @@
   .copy p { font-size: 0.8rem; line-height: 1.4; min-height: 0; margin-bottom: 0.65rem; }
   .tag { font-size: 0.7rem; bottom: 0.6rem; left: 0.8rem; }
 }
+
+/* Compact desktop viewports retain the same depth sequence. */
+@media (min-width: 1000px) and (min-height: 500px) and (max-height: 699px) {
+
+  .enhanced { min-height: 0; padding-top: 11.5rem; padding-bottom: 0.5rem; }
+  .enhanced .markerAnchor { top: 6.5rem; }
+  .enhanced .heading { padding-top: 0.5rem; align-items: center; }
+  .enhanced .heading h2 { font-size: 1.6rem; }
+  .enhanced .eyebrow { font-size: 0.7rem; margin-bottom: 0.3rem; }
+  .enhanced .intro { font-size: 0.8rem; }
+  .enhanced .intro p { margin-bottom: 0.3rem; }
+  .enhanced .gallery { min-height: 0; }
+  .enhanced .card { width: clamp(21rem, 32vw, 25rem); margin-left: calc(clamp(21rem, 32vw, 25rem) / -2); margin-top: -6.5rem; }
+  .enhanced .photo { height: clamp(4.5rem, 14svh, 7rem); }
+  .enhanced .copy { padding: 0.65rem 1rem; }
+  .enhanced .copy h3 { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .enhanced .copy p { font-size: 0.8rem; line-height: 1.4; min-height: 0; margin-bottom: 0.4rem; }
+  .enhanced .action { font-size: 0.8rem; }
+  .enhanced .tag { font-size: 0.7rem; bottom: 0.5rem; left: 1rem; }
+  .enhanced .controls { gap: 1rem; }
+  .enhanced .controls button { padding: 0.4rem 0.9rem; font-size: 0.8rem; }
+  .enhanced .controls p { font-size: 0.8rem; }
+  .enhanced .hint { display: none; }
+}

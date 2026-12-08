@@ -13,7 +13,7 @@ import { addCampusDissolveTransition, campusDissolve } from "./campus-dissolve";
 import { monitorScrollPerformance } from "./motion-performance";
 import { buildMobileDepth } from "./build-mobile-depth";
 import { assetsReadyEvent, scenesReadyEvent } from "../components/first-visit-loading";
-import { mobileMotionQuery, mobileQuery } from "../lib/responsive-policy";
+import { cinematicQuery, desktopMotionQuery, mobileMotionQuery, mobileQuery } from "../lib/responsive-policy";
 
 export default function Recorrido({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -31,11 +31,12 @@ export default function Recorrido({ children }: { children: ReactNode }) {
     });
     media.add(
       {
-        desktop: "(min-width: 800px) and (min-height: 601px) and (prefers-reduced-motion: no-preference)",
-        cinematic: "(min-width: 1000px) and (min-height: 700px)",
+        desktop: desktopMotionQuery,
+        cinematic: cinematicQuery,
+        mobile: mobileQuery,
       },
       (context) => {
-        if (!context.conditions?.desktop) return;
+        if (!context.conditions?.desktop || context.conditions.mobile) return;
         const cinematic = Boolean(context.conditions.cinematic);
         const localScenes: DepthScene[] = [];
         const navigationCleanups: (() => void)[] = [];
@@ -304,7 +305,7 @@ export default function Recorrido({ children }: { children: ReactNode }) {
     );
     media.add(
       {
-        shortDesktop: "(min-width: 800px) and (max-height: 600px) and (prefers-reduced-motion: no-preference)",
+        shortDesktop: "(min-width: 800px) and (max-height: 499px) and (prefers-reduced-motion: no-preference)",
         mobile: mobileQuery,
       },
       (context) => {
