@@ -102,10 +102,3 @@ export const servicios = [
     "Material de estudio complementario para reforzar el aprendizaje.",
   ],
 ] as const;
-export const motivos = [
-  "Consulta general",
-  "Admisiones",
-  "Talleres",
-  "Piscina",
-] as const;
-export type Motivo = (typeof motivos)[number];

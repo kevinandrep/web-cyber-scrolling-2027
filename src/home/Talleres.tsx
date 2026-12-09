@@ -15,7 +15,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { talleres } from "./content";
-import { Consultar } from "./Contacto";
+import WhatsAppLink from "../components/WhatsAppLink";
 import { workshopDistance, workshopIndex } from "./workshop-carousel";
 import s from "./talleres.module.css";
 import { cinematicQuery, desktopMotionQuery, mobileQuery } from "../lib/responsive-policy";
@@ -297,9 +297,9 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
               <div className={s.copy}>
                 <h3>{taller.nombre}</h3>
                 <p>{taller.descripcion}</p>
-                <Consultar motivo="Talleres" className={s.action}>
+                <WhatsAppLink className={s.action}>
                   Me interesa este taller
-                </Consultar>
+                </WhatsAppLink>
               </div>
             </article>
           ))}

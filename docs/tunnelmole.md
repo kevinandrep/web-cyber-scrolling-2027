@@ -22,7 +22,7 @@ pnpm dlx tunnelmole 3001
 
 Si ya hay un `pnpm dev` en el puerto 3000, detenerlo antes con `Ctrl+C`. Si el proxy y Tunnelmole ya están activos, pueden permanecer abiertos: al arrancar `pnpm start` en el mismo puerto, reenviarán la nueva versión sin cambiar la URL pública. Recargar el navegador después del cambio.
 
-Abrir la URL HTTPS que devuelve Tunnelmole. El proxy escucha únicamente en `127.0.0.1`; el cliente Tunnelmole es quien publica el acceso remoto. Esta vista previa conserva GSAP, la mascota de escritorio y el formulario de servidor, pero no tiene recarga automática: repetir `pnpm build` después de editar el código.
+Abrir la URL HTTPS que devuelve Tunnelmole. El proxy escucha únicamente en `127.0.0.1`; el cliente Tunnelmole es quien publica el acceso remoto. Esta vista previa conserva GSAP, la mascota de escritorio y los enlaces de contacto por WhatsApp, pero no tiene recarga automática: repetir `pnpm build` después de editar el código.
 
 Para detener la prueba, cerrar cada proceso con `Ctrl+C` en su terminal. El sitio no necesita este proxy en producción. No es necesario modificar el comando habitual `pnpm dev`.
 

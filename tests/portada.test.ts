@@ -3,7 +3,6 @@ import { serviceVisuals } from "../src/home/service-visuals.ts";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import {
-  motivos,
   locales,
   sedes,
   servicios,
@@ -36,11 +35,6 @@ test("el recorrido de servicios contiene seis tarjetas con descripción", () => 
 test("cada taller del recorrido tiene una fotografía local", () => {
   for (const taller of talleres)
     assert.ok(existsSync("public/talleres/" + taller.foto + ".webp"));
-});
-
-test("el complejo deportivo tiene un motivo independiente de las tres sedes", () => {
-  assert.equal(sedes.length, 3);
-  assert.ok(motivos.includes("Piscina"));
 });
 
 test("las tres sedes tienen su nombre y fotografía correspondientes", () => {

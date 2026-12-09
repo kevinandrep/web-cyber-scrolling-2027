@@ -8,7 +8,7 @@ import SectionMarker from "../components/SectionMarker";
 import Complejo from "../home/Complejo";
 import Institucion from "../home/Institucion";
 import Cabecera from "../home/Cabecera";
-import { ConsultaProvider, Consultar, Contacto } from "../home/Contacto";
+import { Contacto } from "../home/Contacto";
 import Recorrido from "../home/Recorrido";
 import HeroVideo from "../home/HeroVideo";
 import Talleres from "../home/Talleres";
@@ -37,7 +37,7 @@ function Letras({ texto }: { texto: string }) {
 
 export default function Home() {
   return (
-    <ConsultaProvider>
+    <>
       <a href="#principal" className={s.skip}>
         Saltar al contenido
       </a>
@@ -211,6 +211,6 @@ export default function Home() {
         <Contacto />
       </main>
       <Footer />
-    </ConsultaProvider>
+    </>
   );
 }

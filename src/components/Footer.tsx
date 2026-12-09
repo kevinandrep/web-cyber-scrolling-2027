@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { footerContact, footerNavigation, footerSocials } from "../home/footer-content";
-import { Consultar } from "../home/Contacto";
+import WhatsAppLink from "./WhatsAppLink";
 import s from "./footer.module.css";
 
 function SocialIcon({ name }: { name: typeof footerSocials[number]["icon"] | "github" }) {
@@ -43,7 +43,7 @@ export default function Footer() {
             <p><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg><a href={"mailto:" + footerContact.email}>{footerContact.email}</a></p>
             <p><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 3 3 4-2 3c2 3 4 5 7 7l3-2 4 3-2 3C10 21 3 14 3 5l3-2Z" /></svg><a href={"tel:" + footerContact.telephone}>{footerContact.phone}</a></p>
           </address>
-          <Consultar motivo="Admisiones" className={s.admissions}>Consultar sobre admisiones <span aria-hidden="true">↗</span></Consultar>
+          <WhatsAppLink className={s.admissions}>Consultar sobre admisiones <span aria-hidden="true">↗</span></WhatsAppLink>
         </div>
       </div>
       <div className={s.bottom}>

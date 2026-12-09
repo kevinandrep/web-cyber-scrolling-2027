@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Consultar } from "./Contacto";
+import WhatsAppLink from "../components/WhatsAppLink";
 import s from "../app/site.module.css";
 import {
   activePinnedSection,
@@ -210,9 +210,9 @@ export default function Cabecera() {
             {nombre}
           </a>
         ))}
-        <Consultar motivo="Admisiones" current={active === "contacto"}>
+        <WhatsAppLink>
           Admisiones
-        </Consultar>
+        </WhatsAppLink>
       </nav>
       <div>
         <button onClick={cambiarTema}>
