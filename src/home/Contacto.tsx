@@ -1,5 +1,7 @@
 import WhatsAppLink from "../components/WhatsAppLink";
 import { footerContact } from "./footer-content";
+import { locales } from "./content";
+import { complexVisit } from "./complejo-content";
 import s from "./contacto.module.css";
 
 export function Contacto() {
@@ -25,6 +27,21 @@ export function Contacto() {
           <p className={s.hint}>Se abrirá WhatsApp para que escribas y envíes tu consulta.</p>
         </div>
       </div>
+      <section className={s.locations} aria-labelledby="contact-locations-title">
+        <h3 id="contact-locations-title">Encuéntranos en Huancayo</h3>
+        <div className={s.locationGrid}>
+          {locales.map((local) => (
+            <article key={local.nombre} className={s.location}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <div><h4>Local {local.nivel}</h4><address>{local.direccion}</address></div>
+            </article>
+          ))}
+          <article className={s.location}>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+            <div><h4>Complejo Deportivo</h4><address>{complexVisit.address}</address></div>
+          </article>
+        </div>
+      </section>
     </section>
   );
 }

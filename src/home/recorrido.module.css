@@ -408,6 +408,8 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
+.campusAddress { display: flex; align-items: flex-start; gap: 0.55rem; margin: 0.8rem 0 0; font-style: normal; font-size: clamp(0.85rem, 1.1vw, 1rem); line-height: 1.5; color: #edf5eb; text-shadow: 0 2px 8px #0008; }
+.campusAddress svg { flex-shrink: 0; width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .campusDescription {
   max-width: 43ch;
   font-size: clamp(1rem, 1.3vw, 1.2rem);

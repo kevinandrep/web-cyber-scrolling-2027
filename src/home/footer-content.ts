@@ -12,7 +12,7 @@ export const footerNavigation = [
 ] as const;
 
 export const footerContact = {
-  address: "Jr. San Fernando 154, Huancayo, Perú",
+  address: "Jr. San Fernando 158, Huancayo, Perú",
   email: "administracion@corporacioncyber.edu.pe",
   phone: "986 875 500",
   telephone: "+51986875500",

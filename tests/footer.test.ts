@@ -15,7 +15,7 @@ test("el footer dirige a los cuatro perfiles institucionales proporcionados", ()
 test("el footer conserva el contacto institucional, los derechos y el crédito de GitHub", () => {
   assert.equal(footerContact.email, "administracion@corporacioncyber.edu.pe");
   assert.equal(footerContact.phone.replaceAll(" ", ""), footerContact.telephone.slice(3));
-  assert.equal(footerContact.address, "Jr. San Fernando 154, Huancayo, Perú");
+  assert.equal(footerContact.address, "Jr. San Fernando 158, Huancayo, Perú");
   assert.equal(footerContact.github, "https://github.com/" + footerContact.developer);
   assert.equal(footerContact.copyright, "© 2025 Corporación Cyber. Todos los derechos reservados.");
   assert.ok(footerNavigation.some(([, id]) => id === "inicio"));

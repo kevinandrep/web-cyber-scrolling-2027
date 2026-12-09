@@ -1,8 +1,8 @@
 export const sedes = ["Calmell del Solar", "San Fernando", "Santivañez"] as const;
 export const locales = [
-  { nombre: sedes[0], nivel: "Inicial", descripcion: "Los primeros descubrimientos comienzan con la curiosidad. Una etapa para explorar a través del juego, expresar emociones y aprender a compartir, acompañando el desarrollo de la autonomía de los más pequeños.", imagen: "/locales/local-calmell.webp" },
-  { nombre: sedes[1], nivel: "Primaria", descripcion: "Aprender, descubrir y crecer. Una etapa para fortalecer la lectura, el razonamiento y la creatividad, desarrollar nuevos intereses y construir confianza en cada paso del aprendizaje.", imagen: "/locales/local-sanfernando.webp" },
-  { nombre: sedes[2], nivel: "Secundaria", descripcion: "Una etapa para ampliar horizontes y dar forma al futuro. El aprendizaje invita a cuestionar, conectar ideas y afrontar nuevos retos, fortaleciendo el pensamiento crítico, la responsabilidad y las decisiones propias.", imagen: "/locales/local-santivañez.webp" },
+  { nombre: sedes[0], nivel: "Inicial", descripcion: "Los primeros descubrimientos comienzan con la curiosidad. Una etapa para explorar a través del juego, expresar emociones y aprender a compartir, acompañando el desarrollo de la autonomía de los más pequeños.", direccion: "Av. Calmell del Solar 624", imagen: "/locales/local-calmell.webp" },
+  { nombre: sedes[1], nivel: "Primaria", descripcion: "Aprender, descubrir y crecer. Una etapa para fortalecer la lectura, el razonamiento y la creatividad, desarrollar nuevos intereses y construir confianza en cada paso del aprendizaje.", direccion: "Jr. San Fernando 158", imagen: "/locales/local-sanfernando.webp" },
+  { nombre: sedes[2], nivel: "Secundaria", descripcion: "Una etapa para ampliar horizontes y dar forma al futuro. El aprendizaje invita a cuestionar, conectar ideas y afrontar nuevos retos, fortaleciendo el pensamiento crítico, la responsabilidad y las decisiones propias.", direccion: "Av. Coronel Santivañez 1035", imagen: "/locales/local-santivañez.webp" },
 ] as const;
 export const talleres = [
   {

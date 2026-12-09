@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement, type ComponentType } from "react";
 import ts from "typescript";
 import * as footerContent from "../src/home/footer-content.ts";
+import * as content from "../src/home/content.ts";
+import * as complexContent from "../src/home/complejo-content.ts";
 
 const require = createRequire(import.meta.url);
 
@@ -22,6 +24,8 @@ const whatsapp = loadComponent("src/components/WhatsAppLink.tsx", {
   "../home/footer-content": footerContent,
 });
 const contact = loadComponent("src/home/Contacto.tsx", {
+  "./content": content,
+  "./complejo-content": complexContent,
   "../components/WhatsAppLink": whatsapp,
   "./footer-content": footerContent,
   "./contacto.module.css": { default: {} },
@@ -42,5 +46,8 @@ test("contacto conserva su destino de navegación y ofrece WhatsApp sin formular
   assert.match(html, /986 875 500/);
   assert.match(html, /href="https:\/\/wa\.me\/51986875500"/);
   assert.match(html, /Escríbenos por WhatsApp/);
+  for (const location of content.locales) assert.ok(html.includes(location.direccion));
+  assert.ok(html.includes(complexContent.complexVisit.address));
+  assert.equal((html.match(/<address>/g) ?? []).length, 4);
   assert.doesNotMatch(html, /<form|<input|<textarea|role="dialog"|mailto:|tel:/);
 });
