@@ -524,12 +524,20 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Preserve depth on slower phones while avoiding full-scene filter surfaces. */
-.mobileDepth[data-motion-quality="light"] [data-mobile-scene],
-.mobileDepth [data-institution-item],
-.mobileDepth [data-workshops] {
+/* Mobile depth uses composited transforms and opacity without animated filters. */
+.mobileDepth [data-mobile-scene] {
   filter: none !important;
 }
+.mobileDepth [data-mobile-scene][data-scene-phase="reading"],
+.mobileDepth [data-mobile-scene][data-scene-phase="transition"] {
+  will-change: transform, opacity;
+}
+.mobileDepth [data-mobile-scene][data-scene-phase="dormant"] {
+  visibility: hidden !important;
+  will-change: auto;
+}
+.mobileDepth[data-motion-quality="light"] .campusCopy,
+.mobileDepth[data-motion-quality="light"] .campusAddress { text-shadow: none; }
 
 @media (max-width: 799px),
   (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {

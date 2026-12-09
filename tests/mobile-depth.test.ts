@@ -35,6 +35,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     y = 0;
     scale = 1;
     filter = "blur(0px)";
+    force3D = false;
     zIndex = 0;
     transformOrigin = "";
     attributes = new Map<string, string>();
@@ -120,8 +121,16 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     master.time(plan[1].readAt);
     assert.equal(markers.get("sedes")!.x, 0);
     assert.equal(campus.scale, 1);
-    assert.equal(campus.filter, "blur(0px)");
+    assert.equal(campus.filter, "none");
     assert.equal(campus.y, 0, "There is no vertical translation during scene blending");
+  }
+  for (const progress of [0.1, 0.5, 0.9, 0.5, 0.1]) {
+    master.time(plan[1].start + planning.mobileDepthTransition * progress);
+    assert.equal(hero.filter, "none", "The outgoing mobile scene never animates a full-screen blur");
+    assert.equal(campus.filter, "none", "The incoming mobile scene never animates a full-screen blur");
+    assert.ok(campus.scale > 0.78 && campus.scale < 1, "Depth zoom remains reversible with scroll");
+    assert.ok(campus.autoAlpha > 0 && campus.autoAlpha < 1, "Cross-fade remains gradual with scroll");
+    assert.equal(campus.force3D, true);
   }
   for (const progress of [0.1, 0.5, 0.9, 0.5, 0.1]) {
     master.time(plan[5].start + planning.mobileDepthTransition * progress);

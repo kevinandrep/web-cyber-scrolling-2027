@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { mobileQuery } from "../lib/responsive-policy";
 import s from "../app/site.module.css";
 import {
   activePinnedSection,
@@ -26,10 +27,17 @@ export default function Cabecera() {
   const boton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const ids = enlaces.map(([, id]) => id);
+    const mobile = window.matchMedia(mobileQuery);
     let frame = 0;
     function update() {
       frame = 0;
       const pinned = activePinnedSection(window.scrollY, ids);
+      // Mobile scenes already publish their active section. Measuring their
+      // animated bounds here would force style/layout work during every scroll.
+      if (pinned && mobile.matches) {
+        setActive(pinned);
+        return;
+      }
       const bounds = ids.flatMap((id) => {
         const element = document.getElementById(id);
         if (!element || getComputedStyle(element).visibility === "hidden")

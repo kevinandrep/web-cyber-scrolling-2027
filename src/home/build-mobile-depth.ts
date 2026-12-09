@@ -63,7 +63,7 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
     const cube = cubeServices && element.hasAttribute("data-service-card") && previous?.hasAttribute("data-service-card");
     gsap.set(element, {
       autoAlpha: index === 0 ? 1 : 0, scale: index === 0 || cube ? 1 : 0.78,
-      filter: index === 0 || cube ? "blur(0px)" : "blur(4px)",
+      filter: "none", force3D: true,
       ...(cube ? { rotationY: 90 } : {}),
       zIndex: index + 1, transformOrigin: "50% 38%",
     });
@@ -78,9 +78,9 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
       timeline.set(previous, { autoAlpha: 0 }, step.readAt);
     } else if (index > 0) {
       timeline.to(scenes[index - 1].element, {
-        scale: 1.16, filter: "blur(4px)", autoAlpha: 0, duration: mobileDepthTransition,
+        scale: 1.16, autoAlpha: 0, duration: mobileDepthTransition,
       }, step.start);
-      timeline.to(element, { scale: 1, filter: "blur(0px)", autoAlpha: 1, duration: mobileDepthTransition }, step.start);
+      timeline.to(element, { scale: 1, autoAlpha: 1, duration: mobileDepthTransition }, step.start);
     }
     // Move the article inside a stationary, viewport-sized fade mask.
     // Its intrinsic height remains stable when ScrollTrigger refreshes mid-scroll.
