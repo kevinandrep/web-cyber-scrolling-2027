@@ -39,34 +39,36 @@ function Apartado({ icon, title, id, children, footer }: {
   const illustration = icon === "community" ? null : institutionIllustrations[icon];
   return (
     <li className={s.item} data-institution-item data-icon-name={icon} data-robot-context={icon === "history" ? "historia" : icon === "hymn" ? "himno" : "institucion"}>
-      <div className={s.rail} aria-hidden="true">
-        <div className={s.icon}><InstitutionIcon name={icon} /></div>
-      </div>
-      <article className={s.content} id={id}>
-        <div data-institution-scene className={s.scene}>
-          <div data-institution-body className={s.body}>
-            <h3><Palabras texto={title} /></h3>
-            <div className={illustration ? s.split : undefined}>
-              {illustration && (
-                <figure className={s.illustration}>
-                  <div className={s.illustrationFrame} style={{ "--institution-mask": institutionMaskImage(icon as keyof typeof institutionIllustrations) } as CSSProperties}>
-                    <Image
-                      src={illustration.src}
-                      alt={illustration.alt}
-                      width={1536}
-                      height={1024}
-                      sizes="(min-width: 900px) 32vw, 90vw"
-                      data-institution-visual
-                    />
-                  </div>
-                </figure>
-              )}
-              <div className={s.copyBody}><div data-page-copy>{children}</div></div>
-            </div>
-            {footer && <div className={s.pageFooter}>{footer}</div>}
-          </div>
+      <div className={s.mobileScroll} data-institution-scroll>
+        <div className={s.rail} aria-hidden="true">
+          <div className={s.icon}><InstitutionIcon name={icon} /></div>
         </div>
-      </article>
+        <article className={s.content} id={id}>
+          <div data-institution-scene className={s.scene}>
+            <div data-institution-body className={s.body}>
+              <h3><Palabras texto={title} /></h3>
+              <div className={illustration ? s.split : undefined}>
+                {illustration && (
+                  <figure className={s.illustration}>
+                    <div className={s.illustrationFrame} style={{ "--institution-mask": institutionMaskImage(icon as keyof typeof institutionIllustrations) } as CSSProperties}>
+                      <Image
+                        src={illustration.src}
+                        alt={illustration.alt}
+                        width={1536}
+                        height={1024}
+                        sizes="(min-width: 900px) 32vw, 90vw"
+                        data-institution-visual
+                      />
+                    </div>
+                  </figure>
+                )}
+                <div className={s.copyBody}><div data-page-copy>{children}</div></div>
+              </div>
+              {footer && <div className={s.pageFooter}>{footer}</div>}
+            </div>
+          </div>
+        </article>
+      </div>
     </li>
   );
 }

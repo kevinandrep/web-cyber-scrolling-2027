@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
+import { mobileQuery } from "../src/lib/responsive-policy.ts";
 
 test("el vídeo se pausa al salir del hero, retoma al volver y no fuerza cálculos de estilo durante el scroll", () => {
   let effect: (() => (() => void) | void) | undefined;
@@ -10,6 +11,7 @@ test("el vídeo se pausa al salir del hero, retoma al volver y no fuerza cálcul
   let plays = 0;
   let pauses = 0;
   let phase = "reading";
+  const sources: Record<string, unknown>[] = [];
   const hero = { style: { visibility: "visible" }, getAttribute: () => phase };
   const video = {
     paused: true, muted: false, closest: () => hero,
@@ -41,13 +43,21 @@ test("el vídeo se pausa al salir del hero, retoma al volver y no fuerza cálcul
         useRef: (value: unknown) => ({ current: reference++ === 0 ? video : value }),
         useState: (value: unknown) => [value, () => {}],
       };
-      if (name === "react/jsx-runtime") return { jsx: () => null, jsxs: () => null };
-      if (name === "./hero-media") return { heroMedia: { poster: "/poster.webp", video: "/video.webm" } };
+      if (name === "react/jsx-runtime") {
+        const jsx = (type: string, props: Record<string, unknown>) => { if (type === "source") sources.push(props); return null; };
+        return { jsx, jsxs: jsx };
+      }
+      if (name === "./hero-media") return { heroMedia: { poster: "/poster.webp", video: "/video.webm", mobileVideo: "/video-mobile.mp4" } };
+      if (name === "../lib/responsive-policy") return { mobileQuery };
       return { default: {} };
     }, moduleRecord.exports, () => media, page, IntersectionObserver, MutationObserver,
     () => { assert.fail("Playback must not force style calculations on every animation frame"); },
   );
   moduleRecord.exports.default();
+  assert.deepEqual(sources, [
+    { src: "/video-mobile.mp4", type: "video/mp4", media: mobileQuery },
+    { src: "/video.webm", type: "video/webm" },
+  ], "Only mobile viewports select the lighter source; desktop retains its original video");
   const cleanup = effect!();
   intersection!([{ isIntersecting: true }]);
   assert.equal(plays, 1);

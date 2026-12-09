@@ -1,7 +1,9 @@
 .overlay { display: none; }
 
 :global(html[data-cyber-boot="loading"]) .overlay,
-:global(html[data-cyber-boot="leaving"]) .overlay {
+:global(html[data-cyber-boot="leaving"]) .overlay,
+:global(html[data-cyber-boot="preparing"]) .overlay,
+:global(html[data-cyber-boot="revealing"]) .overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -16,6 +18,9 @@
   transition: opacity 450ms ease;
 }
 :global(html[data-cyber-boot="leaving"]) .overlay { opacity: 0; pointer-events: none; }
+:global(html[data-cyber-boot="preparing"]) .overlay,
+:global(html[data-cyber-boot="revealing"]) .overlay { transition-duration: 180ms; }
+:global(html[data-cyber-boot="revealing"]) .overlay { opacity: 0; pointer-events: none; }
 .symbol { position: relative; width: clamp(6rem, 16vw, 8rem); height: clamp(6rem, 16vw, 8rem); margin-bottom: 1.2rem; }
 .symbol svg { display: block; width: 100%; height: 100%; animation: spin 1.3s linear infinite; }
 .symbol circle { stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 2; }

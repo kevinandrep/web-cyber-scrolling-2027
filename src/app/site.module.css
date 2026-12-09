@@ -258,15 +258,19 @@
 
 .header nav { gap: 0.35rem; }
 
-:global(html[data-cyber-boot="loading"]) .body,
-:global(html[data-cyber-boot="leaving"]) .body { overflow: hidden; }
-:global(html[data-cyber-boot="loading"]) .body :global([data-site-content]) { opacity: 0; pointer-events: none; }
+:global(html[data-cyber-boot]) .body { overflow: hidden; }
+:global(html[data-cyber-boot="loading"]) .body :global([data-site-content]),
+:global(html[data-cyber-boot="preparing"]) .body :global([data-site-content]) { opacity: 0; pointer-events: none; }
+:global(html[data-cyber-boot="revealing"]) .body :global([data-site-content]) { transition: opacity 180ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-cyber-boot="revealing"]) .body :global([data-site-content]) { transition: none; }
+}
 
 @media (max-width: 799px), (max-width: 1100px) and (max-height: 600px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
   .body { overflow-x: clip; }
   .body :global(main) { min-width: 0; }
   .header { gap: 0.5rem; padding: 0.6rem 4vw; }
-  .header[data-scrolled="true"] { padding-block: 0.8rem; }
+  .header[data-scrolled="true"] { padding-block: 0.8rem; background: color-mix(in srgb, var(--paper) 96%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .brandLogo { width: 2.75rem; height: 2.75rem; }
   .brand span { display: none; }
   .header > div { gap: 0.35rem; min-width: 0; }

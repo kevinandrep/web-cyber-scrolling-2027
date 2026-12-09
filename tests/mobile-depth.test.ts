@@ -28,7 +28,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     offsetTop = 16;
     offsetHeight = 90;
     parentElement = { offsetTop: 16 };
-    "--institution-scroll-y" = "0px";
+    scrollContent?: Element;
     inert = false;
     autoAlpha = 1;
     x = 0;
@@ -39,7 +39,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     transformOrigin = "";
     attributes = new Map<string, string>();
     classList = { add() {}, remove() {} };
-    querySelector() { return null; }
+    querySelector(selector: string) { return selector === "[data-institution-scroll]" ? this.scrollContent ?? null : null; }
     querySelectorAll() { return []; }
     setAttribute(key: string, value: string) { this.attributes.set(key, value); }
     removeAttribute(key: string) { this.attributes.delete(key); }
@@ -57,7 +57,9 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
   const complex = new Element();
   const intro = new Element();
   const page = new Element();
-  page.scrollHeight = 1800;
+  const pageContent = new Element();
+  pageContent.scrollHeight = 1800;
+  page.scrollContent = pageContent;
   page.setAttribute("data-institution-item", "");
   const markers = new Map(["sedes", "talleres", "servicios", "complejo", "institucion"].map((name) => [name, new Element()]));
   const selectors = new Map<string, Element>([
@@ -84,7 +86,7 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
     timeline: (config: Record<string, unknown>) => {
       const { scrollTrigger, ...options } = config;
       assert.equal((scrollTrigger as Record<string, unknown>).pin, true);
-      assert.equal((scrollTrigger as Record<string, unknown>).scrub, 1.5);
+      assert.equal((scrollTrigger as Record<string, unknown>).scrub, 0.6);
       master = real.timeline({ ...options, paused: true });
       master.scrollTrigger = { start: 0, end: 10000, kill() {} };
       return master;
@@ -138,14 +140,12 @@ for (const [cubeEnabled, cardWidth, viewportHeight] of [[false, 350, 640], [true
   master.time(plan[5].readAt);
   assert.equal(serviceTwo.rotationY, 0);
   master.time(plan[8].exitAt - 0.01);
-  assert.ok(page.y < -1100, "The entire long article can pass through the reading viewport");
+  assert.ok(pageContent.y < -1100, "The entire long article can pass through the reading viewport");
   for (const progress of [0, 0.25, 0.5, 0.9, 1, 0.5, 0]) {
     master.time(plan[8].readAt + plan[8].reading * progress);
-    const maskOffset = Number.parseFloat(page["--institution-scroll-y"]);
-    assert.ok(Math.abs(page.y - maskOffset) < 0.001, "The fade stays anchored to the title when scrolling forward or backwards");
-    const fadeStart = 106 - maskOffset;
-    assert.ok(Math.abs(page.y + fadeStart - 106) < 0.001, "The transparent edge is at the exact bottom of the marker");
-    assert.equal((fadeStart + 38) - fadeStart, 38, "Only 38px of content fades before reaching the title");
+    assert.equal(page.y, 0, "The viewport-sized fade mask remains stationary in both scroll directions");
+    assert.ok(Math.abs(pageContent.y + (1800 - viewportHeight) * progress) < 0.001, "Only the article moves beneath the fixed mask");
+    assert.equal(pageContent.scrollHeight, 1800, "The reading height does not change while scrolling or refreshing");
   }
   cleanup();
   assert.equal(root.style.getPropertyValue("--institution-marker-bottom"), "");

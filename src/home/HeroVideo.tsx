@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { heroMedia } from "./hero-media";
+import { mobileQuery } from "../lib/responsive-policy";
 import s from "./recorrido.module.css";
 
 export default function HeroVideo() {
@@ -70,6 +71,7 @@ export default function HeroVideo() {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
+          <source src={heroMedia.mobileVideo} type="video/mp4" media={mobileQuery} />
           <source src={heroMedia.video} type="video/webm" />
         </video>
       </div>

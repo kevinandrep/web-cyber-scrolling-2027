@@ -3,7 +3,7 @@ import { registerSectionNavigation, timelineScrollPosition } from "../lib/sectio
 import { mobileDepthTransition, planMobileDepth } from "./mobile-depth-plan";
 import { createSceneActivity } from "./scene-activity";
 
-type MobileScene = { element: HTMLElement; group: string; id?: string };
+type MobileScene = { element: HTMLElement; group: string; id?: string; content?: HTMLElement };
 
 export function buildMobileDepth(root: HTMLElement, className: string, cubeServices = false) {
   const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
@@ -16,7 +16,7 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
     ...all("[data-wheel] > article").map((element) => ({ element, group: "servicios" })),
     { element: find("#complejo"), group: "complejo", id: "complejo" },
     { element: find("[data-mobile-institution-intro]"), group: "institucion" },
-    ...all("[data-institution-item]").map((element) => ({ element, group: "institucion", id: element.querySelector("#documentos") ? "documentos" : undefined })),
+    ...all("[data-institution-item]").map((element) => ({ element, content: element.querySelector<HTMLElement>("[data-institution-scroll]") ?? undefined, group: "institucion", id: element.querySelector("#documentos") ? "documentos" : undefined })),
   ];
   scenes.forEach(({ element }) => element.setAttribute("data-mobile-scene", ""));
   root.classList.add(className);
@@ -30,7 +30,7 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
   }
   measureFadeEdge();
   const viewport = () => root.clientHeight;
-  const plan = planMobileDepth(scenes.map(({ element }) => element.scrollHeight), viewport());
+  const plan = planMobileDepth(scenes.map(({ element, content }) => (content ?? element).scrollHeight), viewport());
   const activity = createSceneActivity(scenes.map(({ element }, index) => {
     const exit = index === scenes.length - 1 ? Infinity : plan[index].exitAt;
     return { element, enter: plan[index].start, ready: plan[index].readAt, exit, leave: exit + mobileDepthTransition };
@@ -53,17 +53,17 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
       trigger: root,
       start: () => "top " + (document.querySelector("header")?.getBoundingClientRect().height ?? 72),
       end: () => "+=" + timeline.duration() * viewport() * 0.48,
-      pin: true, scrub: 1.5, anticipatePin: 1, invalidateOnRefresh: true,
+      pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true,
       onRefreshInit: measureFadeEdge,
     },
   });
-  scenes.forEach(({ element }, index) => {
+  scenes.forEach(({ element, content }, index) => {
     const step = plan[index];
     const previous = scenes[index - 1]?.element;
     const cube = cubeServices && element.hasAttribute("data-service-card") && previous?.hasAttribute("data-service-card");
     gsap.set(element, {
       autoAlpha: index === 0 ? 1 : 0, scale: index === 0 || cube ? 1 : 0.78,
-      filter: index === 0 || cube ? "blur(0px)" : "blur(8px)",
+      filter: index === 0 || cube ? "blur(0px)" : "blur(4px)",
       ...(cube ? { rotationY: 90 } : {}),
       zIndex: index + 1, transformOrigin: "50% 38%",
     });
@@ -78,15 +78,16 @@ export function buildMobileDepth(root: HTMLElement, className: string, cubeServi
       timeline.set(previous, { autoAlpha: 0 }, step.readAt);
     } else if (index > 0) {
       timeline.to(scenes[index - 1].element, {
-        scale: 1.16, filter: "blur(8px)", autoAlpha: 0, duration: mobileDepthTransition,
+        scale: 1.16, filter: "blur(4px)", autoAlpha: 0, duration: mobileDepthTransition,
       }, step.start);
       timeline.to(element, { scale: 1, filter: "blur(0px)", autoAlpha: 1, duration: mobileDepthTransition }, step.start);
     }
-    const institution = element.hasAttribute("data-institution-item");
-    const scrollOffset = () => -Math.max(0, element.scrollHeight - viewport());
-    timeline.fromTo(element, { y: 0, ...(institution ? { "--institution-scroll-y": "0px" } : {}) }, {
+    // Move the article inside a stationary, viewport-sized fade mask.
+    // Its intrinsic height remains stable when ScrollTrigger refreshes mid-scroll.
+    const scrollContent = content ?? element;
+    const scrollOffset = () => -Math.max(0, scrollContent.scrollHeight - viewport());
+    timeline.fromTo(scrollContent, { y: 0 }, {
       y: scrollOffset,
-      ...(institution ? { "--institution-scroll-y": () => `${scrollOffset()}px` } : {}),
       duration: step.reading,
       immediateRender: false,
     }, step.readAt);
