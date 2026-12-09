@@ -21,7 +21,7 @@ export default function Footer() {
         <div className={s.identity}>
           <a className={s.brand} href="#inicio" aria-label="Corporación Educativa Cyber, volver al inicio">
             <Image src="/hero/corporacioncyber-logo.png" alt="" width={64} height={64} />
-            <span>Corporación Educativa<strong>Cyber</strong></span>
+            <span>Corporación Educativa<Image className={s.wordmark} src="/institucion/cyber-letra-transparente.webp" alt="Cyber" width={600} height={216} sizes="168px" /></span>
           </a>
           <p className={s.tagline}>Aprendemos, creamos y crecemos juntos.</p>
           <nav className={s.socials} aria-label="Redes sociales de Cyber">
