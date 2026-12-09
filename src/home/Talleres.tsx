@@ -15,7 +15,7 @@ import {
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { talleres } from "./content";
-import WhatsAppLink from "../components/WhatsAppLink";
+import WorkshopModal from "./WorkshopModal";
 import { workshopDistance, workshopIndex } from "./workshop-carousel";
 import s from "./talleres.module.css";
 import { cinematicQuery, desktopMotionQuery, mobileQuery } from "../lib/responsive-policy";
@@ -25,6 +25,7 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const move = useRef<(direction: number) => void>(() => {});
   const [active, setActive] = useState(0);
+  const [selectedWorkshop, setSelectedWorkshop] = useState<(typeof talleres)[number] | null>(null);
 
   useLayoutEffect(() => {
     const section = root.current;
@@ -297,9 +298,9 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
               <div className={s.copy}>
                 <h3>{taller.nombre}</h3>
                 <p>{taller.descripcion}</p>
-                <WhatsAppLink className={s.action}>
+                <button type="button" className={s.action} aria-haspopup="dialog" aria-controls="taller-vacacional" onClick={() => setSelectedWorkshop(taller)}>
                   Me interesa este taller
-                </WhatsAppLink>
+                </button>
               </div>
             </article>
           ))}
@@ -325,6 +326,7 @@ export default function Talleres({ embedded = false }: { embedded?: boolean }) {
           </button>
         </div>
       </div>
+      {selectedWorkshop && <WorkshopModal workshop={selectedWorkshop} onClosed={() => setSelectedWorkshop(null)} />}
     </section>
   );
 }

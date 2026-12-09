@@ -1,0 +1,18 @@
+.layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 1.8rem; align-items: stretch; }
+.photo { position: relative; min-height: 19rem; border-radius: 1rem; overflow: hidden; background: var(--line); }
+.photo img { object-fit: cover; }
+.content > p { margin: 0 0 1.4rem; color: var(--steel); line-height: 1.7; }
+.content h3, .reservation h3 { margin: 0 0 0.8rem; font-size: 1.05rem; }
+.content ul { display: grid; gap: 0.85rem; margin: 0; padding-left: 1.2rem; color: var(--ink); line-height: 1.6; }
+.content li::marker { color: var(--steel); }
+.reservation { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.reservation p { color: var(--steel); line-height: 1.6; margin: 0 0 1.2rem; }
+.reservation .whatsapp { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem; border: 1px solid #8da95e; border-radius: 2rem; color: #173c2b; background: #d9edb8; font-weight: 750; line-height: 1.4; text-decoration: none; }
+.reservation .whatsapp:hover { background: #c7e29c; }
+.whatsapp:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.reservation .note { margin: 0.85rem 0 0; font-size: 0.8rem; }
+@media (max-width: 650px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .photo { min-height: 0; aspect-ratio: 16 / 10; }
+  .reservation .whatsapp { display: flex; }
+}
