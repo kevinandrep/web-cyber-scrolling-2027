@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import WhatsAppLink from "../components/WhatsAppLink";
 import s from "../app/site.module.css";
 import {
   activePinnedSection,
@@ -17,6 +16,7 @@ const enlaces = [
   ["Servicios", "servicios"],
   ["Complejo deportivo", "complejo"],
   ["Institución", "institucion"],
+  ["Contacto", "contacto"],
 ];
 
 export default function Cabecera() {
@@ -25,7 +25,7 @@ export default function Cabecera() {
   const header = useRef<HTMLElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const ids = [...enlaces.map(([, id]) => id), "contacto"];
+    const ids = enlaces.map(([, id]) => id);
     let frame = 0;
     function update() {
       frame = 0;
@@ -210,9 +210,6 @@ export default function Cabecera() {
             {nombre}
           </a>
         ))}
-        <WhatsAppLink>
-          Admisiones
-        </WhatsAppLink>
       </nav>
       <div>
         <button onClick={cambiarTema}>

@@ -8,7 +8,7 @@ export function Contacto() {
       <div className={s.layout}>
         <div className={s.intro}>
           <p className={s.eyebrow}>Estamos para acompañarte</p>
-          <h2 id="contact-title">Conversemos.</h2>
+          <h2 id="contact-title">Contacto</h2>
           <p>¿Quieres conocer más sobre Cyber? Escríbenos para consultar sobre admisiones, nuestros niveles educativos y talleres.</p>
         </div>
         <div className={s.card}>
