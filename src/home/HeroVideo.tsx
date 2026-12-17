@@ -20,22 +20,38 @@ export default function HeroVideo() {
     element.muted = true;
     function synchronize() {
       if (!element) return;
-      const allowed = manualPause.current === false || (manualPause.current === null && !motion.matches);
+      const allowed =
+        manualPause.current === false ||
+        (manualPause.current === null && !motion.matches);
       const phase = hero!.getAttribute("data-scene-phase");
-      if (visible && hero!.style.visibility !== "hidden" && (!phase || phase === "reading") && !document.hidden && allowed) {
+      if (
+        visible &&
+        hero!.style.visibility !== "hidden" &&
+        (!phase || phase === "reading") &&
+        !document.hidden &&
+        allowed
+      ) {
         if (!element.paused) return;
-        void element.play().catch(() => { /* The poster stays visible if autoplay is blocked. */ });
+        void element.play().catch(() => {
+          /* The poster stays visible if autoplay is blocked. */
+        });
       } else if (!element.paused) {
         element.pause();
       }
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      synchronize();
-    }, { threshold: 0.05 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        synchronize();
+      },
+      { threshold: 0.05 },
+    );
     observer.observe(hero);
     const visibility = new MutationObserver(synchronize);
-    visibility.observe(hero, { attributes: true, attributeFilter: ["style", "data-scene-phase"] });
+    visibility.observe(hero, {
+      attributes: true,
+      attributeFilter: ["style", "data-scene-phase"],
+    });
     motion.addEventListener("change", synchronize);
     document.addEventListener("visibilitychange", synchronize);
     return () => {
@@ -58,7 +74,14 @@ export default function HeroVideo() {
   return (
     <>
       <div className={s.videoFrame} data-cover aria-hidden="true">
-        <Image src={heroMedia.poster} alt="" fill preload sizes="100vw" className={s.cover} />
+        <Image
+          src={heroMedia.poster}
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className={s.cover}
+        />
         <video
           ref={video}
           className={s.heroVideo}
@@ -71,7 +94,11 @@ export default function HeroVideo() {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source src={heroMedia.mobileVideo} type="video/mp4" media={mobileQuery} />
+          <source
+            src={heroMedia.mobileVideo}
+            type="video/mp4"
+            media={mobileQuery}
+          />
           <source src={heroMedia.video} type="video/webm" />
         </video>
       </div>
