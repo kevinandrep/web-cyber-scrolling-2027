@@ -4,13 +4,11 @@ import DesktopCompanion from "../companion/DesktopCompanion";
 import MobileScrollHint from "../components/MobileScrollHint";
 import FirstVisitLoading from "../components/FirstVisitLoading";
 import { firstVisitBootstrap } from "../components/first-visit-loading";
+import { buildSiteMetadata } from "../lib/site-metadata";
+import SchoolStructuredData from "../components/SchoolStructuredData";
 import styles from "./site.module.css";
 
-export const metadata: Metadata = {
-  title: "Corporación Educativa Cyber | Vida escolar",
-  description:
-    "Explora las sedes educativas, los talleres y el Complejo Deportivo Cyber.",
-};
+export const metadata: Metadata = buildSiteMetadata(process.env);
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -25,6 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: firstVisitBootstrap }} />
       </head>
       <body className={styles.body}>
+        <SchoolStructuredData />
         <FirstVisitLoading />
         <div data-site-content>{children}<DesktopCompanion /><MobileScrollHint /></div>
       </body>

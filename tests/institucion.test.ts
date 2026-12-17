@@ -17,17 +17,15 @@ test("el himno conserva ambas estrofas, el coro y la autoría", () => {
   assert.match(institutionHymn[1].lines.join(" "), /Adelante familia CYBER/);
 });
 
-test("el audio del himno y la foto grupal están disponibles localmente", () => {
+test("el audio del himno está disponible localmente", () => {
   assert.ok(existsSync("public" + institutionAssets.audio));
-  assert.ok(existsSync("public" + institutionAssets.photo));
 });
 
-test("cada apartado tiene su ilustración local sin sustituir la foto real de la comunidad", () => {
+test("cada apartado institucional tiene su ilustración local", () => {
   assert.deepEqual(Object.keys(institutionIllustrations), ["history", "purpose", "hymn", "documents"]);
   for (const illustration of Object.values(institutionIllustrations)) {
     assert.ok(existsSync("public" + illustration.src));
     assert.ok(illustration.src.startsWith("/institucion/"));
     assert.ok(illustration.alt.length > 0);
   }
-  assert.equal(institutionAssets.photo, "/institucion/foto-grupal.webp");
 });

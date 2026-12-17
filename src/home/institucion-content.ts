@@ -1,6 +1,5 @@
 export const institutionAssets = {
   audio: "/institucion/himno-cyber.mp3",
-  photo: "/institucion/foto-grupal.webp",
 } as const;
 
 export const institutionIllustrations = {

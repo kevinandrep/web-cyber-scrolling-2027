@@ -11,7 +11,7 @@ export function Contacto() {
         <div className={s.intro}>
           <p className={s.eyebrow}>Estamos para acompañarte</p>
           <h2 id="contact-title">Contacto</h2>
-          <p>¿Quieres conocer más sobre Cyber? Escríbenos para consultar sobre admisiones, nuestros niveles educativos y talleres.</p>
+          <p>Educación inicial, primaria y secundaria en Huancayo. Conoce nuestros talleres vacacionales y consulta sobre admisiones en la Corporación Educativa Cyber.</p>
         </div>
         <div className={s.card}>
           <svg className={s.icon} viewBox="0 0 24 24" aria-hidden="true" fill="none">

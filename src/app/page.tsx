@@ -48,9 +48,9 @@ export default function Home() {
             <HeroVideo />
             <div className={r.shade} />
             <div className={r.title} data-title>
-              <p>Corporación Educativa Cyber</p>
+              <p>Corporación Educativa Cyber · Huancayo</p>
               <h1>
-                Formamos
+                Formamos{" "}
                 <br />
                 con <em>amor.</em>
               </h1>
